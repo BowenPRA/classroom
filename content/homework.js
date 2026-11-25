@@ -45,6 +45,7 @@ import hw12 from '../homework/hw12/hw12.pdf?url'
 import hw12x from '../homework/hw12x/hw12x.pdf?url'
 import hw13 from '../homework/hw13/hw13.pdf?url'
 import hw13x from '../homework/hw13x/hw13x.pdf?url'
+import hw14 from '../homework/hw14/hw14.pdf?url'
 
 export const HOMEWORK = [
   {
@@ -385,5 +386,15 @@ export const HOMEWORK = [
     title: 'The Same Amount',
     subtitle: 'Extra · equivalent fractions, improper fractions and mixed numbers, a little on keys',
     pdf: hw13x,
+  },
+  // Science 5.1–5.2 first (property words, the test bench, whereas, the test
+  // circuit, melting and boiling points), then Maths 7.2 adding mixed numbers,
+  // same and easy different denominators. One packet, no Extra. English, eight pages.
+  {
+    id: 'hw14',
+    label: 'HW 14',
+    title: 'Test It, Then Add It',
+    subtitle: 'Science 5.1–5.2 metals and non-metals · Maths 7.2 adding mixed numbers',
+    pdf: hw14,
   },
 ]

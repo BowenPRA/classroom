@@ -1,0 +1,923 @@
+% homework/hw14/hw14.tex
+% Year 7 - Homework Packet 14: Test It, Then Add It.
+%
+% Science 5.1 Metals and non-metals and 5.2 Comparing metals and non-metals
+% first, then Maths 7.2 Adding mixed numbers. The teacher asked (25 Nov 2026)
+% for one eight-page packet this week (no Extra), science at the beginning.
+% He chose four pages of science and four of maths, and both kinds of
+% addition in 7.2: same denominators first, then different denominators with
+% easy common denominators only (halves / quarters / eighths, thirds / sixths).
+%   Part 1  Section A. Science 5.1: the property words, Mr Bowen's test bench
+%           with new samples, choose the material and say why.
+%   Part 2  Section B. Science 5.2: whereas, the test circuit, lamp on or off
+%           (contact, graphite), melting and boiling points, a mystery
+%           substance that is shiny and is not a metal.
+%   Part 3  Section C. Maths 7.2: estimate first, split into wholes and
+%           fractions, simplest form, more than one whole, different
+%           denominators, word problems, Mr Bowen's homework, and
+%           calculation -> English.
+% English only (no French copy, like HW 12 and HW 13).
+%
+% Nothing untaught:
+%   * 5.1 (U05_1): the five write panels word for word (malleable, ductile,
+%     shiny, sonorous, conductor, insulator, brittle, shatter, the summary);
+%     only iron, steel, nickel and cobalt are magnetic; old metal goes dull;
+%     one clue is not enough.
+%   * 5.2 (U05_2): whereas with a comma; examine, distinguish; the circuit
+%     (cell, lamp, wires, crocodile clips); touch the clips together first;
+%     contact; mercury and graphite; melting point and boiling point; solid,
+%     liquid or gas at room temperature.
+%   * 7.2 has no deck. The method is the Workbook's (pages 83-87): split into
+%     wholes and fractions, estimate first, simplest form, carry a whole,
+%     different denominators. No question or number is copied from it.
+%
+% House style is shared: see homework/hw-style.tex. Method: the new-homework
+% skill. Source is pure ASCII on purpose.
+%
+% Build:  pwsh .claude/skills/new-homework/scripts/build-hw.ps1 hw14
+
+\documentclass[12pt,a4paper]{article}
+
+% -- Answer key switch -------------------------------------------------------
+\newif\ifkey
+\ifdefined\TEACHER\keytrue\else
+  \keyfalse        % \keyfalse = student copy   |   \keytrue = teacher copy
+\fi
+
+% -- House style -------------------------------------------------------------
+\input{../hw-style.tex}
+\usetikzlibrary{calc,positioning}
+
+% -- Per-packet running head -------------------------------------------------
+\fancyhead[L]{\small\color{black!55}Year 7\sep Homework 14}
+
+% -- Fractions ---------------------------------------------------------------
+% \fr{3}{4} a fraction big enough to read; \mx{2}{3}{4} a mixed number.
+\newcommand{\fr}[2]{\dfrac{#1}{#2}}
+\newcommand{\mx}[3]{#1\dfrac{#2}{#3}}
+\newcommand{\tl}[1]{{\color{cbteal}\bfseries #1}}
+\newcommand{\tm}[1]{{\color{cbteal}#1}}   % the same, inside maths
+
+% -- The test circuit's colours (the deck's art.js) --------------------------
+\definecolor{wirered}{HTML}{D83A2E}
+\definecolor{cellgold}{HTML}{E9C46A}
+
+% -- A group of writing lines that will not be split -------------------------
+\newcommand{\qlines}[1]{\par\nobreak
+  \noindent\begin{minipage}{\linewidth}\wlines{#1}\end{minipage}\par}
+
+% -- Columns -----------------------------------------------------------------
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash\leavevmode}p{#1}}
+\newcolumntype{P}[1]{>{\leavevmode\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash\hyphenpenalty=10000}p{#1}}
+\newcommand{\tall}{\rule[-0.75em]{0pt}{2.3em}}
+
+% -- The split diagram (Workbook 7.2's picture) ------------------------------
+% Teal = whole numbers, orange = fractions, green = the answer. An empty
+% fraction box carries a fraction bar so the student knows a fraction goes
+% there.
+\newcommand{\fbar}{\rule[0.3em]{0.7cm}{0.7pt}}
+\newcommand{\mbar}{\hspace{0.8cm}\rule[0.3em]{0.7cm}{0.7pt}}
+\tikzset{
+  sw/.style={draw=cbteal, line width=0.9pt, fill=cbteal!10, rounded corners=3pt,
+    minimum width=1.2cm, minimum height=1.25cm, font=\large},
+  sf/.style={draw=cborange, line width=0.9pt, fill=cborange!7, rounded corners=3pt,
+    minimum width=1.2cm, minimum height=1.25cm, font=\large},
+  sm/.style={draw=black!55, line width=0.9pt, fill=white, rounded corners=3pt,
+    minimum width=1.8cm, minimum height=1.2cm, font=\large},
+  sa/.style={draw=cbgreen, line width=1.1pt, fill=cbgreen!7, rounded corners=4pt,
+    minimum width=2.3cm, minimum height=1.6cm, font=\large},
+  sop/.style={font=\Large},
+  sar/.style={black!60, line width=0.8pt, -{Stealth[length=5pt]}},
+}
+% \splitdiag{label}{first mixed}{second mixed}{w1}{f1}{w2}{f2}{W}{F}{answer}
+% Ten arguments, so it is read in two goes. Contents are maths.
+\newcommand{\splitdiag}[9]{\def\sdA{#1}\def\sdB{#2}\def\sdC{#3}\def\sdD{#4}%
+  \def\sdE{#5}\def\sdF{#6}\def\sdG{#7}\def\sdH{#8}\def\sdI{#9}\splitdiagii}
+\newcommand{\splitdiagii}[1]{%
+  \makebox[\ifx\sdA\empty 0.6cm\else 1.0cm\fi][l]{\raisebox{-0.2em}{\bfseries\sdA}}%
+  \begin{tikzpicture}[x=1cm, y=1cm, baseline={(0,0.6)}]
+    \node[sm] (A) at (0.675,0) {$\sdB$};
+    \node[sop] at (2.2,0) {$+$};
+    \node[sm] (B) at (3.725,0) {$\sdC$};
+    \node[sw] (w1) at (0,-1.6) {$\sdD$};
+    \node[sf] (f1) at (1.35,-1.6) {$\sdE$};
+    \node[sw] (w2) at (3.05,-1.6) {$\sdF$};
+    \node[sf] (f2) at (4.4,-1.6) {$\sdG$};
+    \draw[sar] (A.south) -- (w1.north);
+    \draw[sar] (A.south) -- (f1.north);
+    \draw[sar] (B.south) -- (w2.north);
+    \draw[sar] (B.south) -- (f2.north);
+    \draw[-{Triangle[length=9pt,width=15pt]}, line width=6pt, black!25]
+      (5.35,-0.8) -- (6.3,-0.8);
+    \node[sw] (rw1) at (7.2,0) {$\sdD$};
+    \node[sop] at (8.1,0) {$+$};
+    \node[sw] (rw2) at (9.0,0) {$\sdF$};
+    \node[sop] at (9.9,0) {$=$};
+    \node[sw] (W) at (10.8,0) {$\sdH$};
+    \node[sf] (rf1) at (7.2,-1.6) {$\sdE$};
+    \node[sop] at (8.1,-1.6) {$+$};
+    \node[sf] (rf2) at (9.0,-1.6) {$\sdG$};
+    \node[sop] at (9.9,-1.6) {$=$};
+    \node[sf] (F) at (10.8,-1.6) {$\sdI$};
+    \node[sa] (ans) at (13.2,-0.8) {$#1$};
+    \draw[sar] (W.east) -- (ans.north west);
+    \draw[sar] (F.east) -- (ans.south west);
+  \end{tikzpicture}}
+
+\begin{document}
+
+% ===========================================================================
+% COVER BLOCK
+% ===========================================================================
+\thispagestyle{fancy}
+
+\begin{tcolorbox}[enhanced, colback=cbpurple!7, colframe=cbpurple!7, arc=7pt,
+                  borderline west={6pt}{0pt}{cbpurple},
+                  left=18pt, right=14pt, top=10pt, bottom=10pt]
+  {\color{cbpurple}\bfseries YEAR 7\sep SCIENCE UNIT 5\sep MATHS UNIT 7\sep
+  HOMEWORK 14}\\[5pt]
+  {\color{cbpurple}\Huge\bfseries Test It, Then Add It}\\[7pt]
+  {\color{black!70}Part 1: Science --- 5.1 Metals and non-metals}\\
+  {\color{black!70}Part 2: Science --- 5.2 Comparing metals and non-metals}\\
+  {\color{black!70}Part 3: Maths --- 7.2 Adding mixed numbers}
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}X X@{}}
+  \textbf{Name:} \blank[5.6cm] & \textbf{Class:} \blank[5.6cm] \\
+  \textbf{Date given:} \blank[4.6cm] &
+  \textbf{Date due:} {\color{cbred}\bfseries Monday 30 November 2026} \\
+\end{tabularx}
+
+\vspace{2pt}
+\begin{activity}
+  \begin{itemize}[itemsep=3pt, topsep=0pt]
+    \item \textbf{A} and \textbf{B:} science. \ \textbf{C:} maths.
+          \ \key{No calculator.}
+    \item Answer in \key{full sentences} when it says so. \emph{``Wood''} is not a
+          sentence. \emph{``The handle should be wood because wood is an
+          insulator''} is.
+    \item In C, show your \key{working}. A box with only an answer is half done.
+  \end{itemize}
+\end{activity}
+
+% ===========================================================================
+% SECTION A -- SCIENCE 5.1: METALS AND NON-METALS
+% ===========================================================================
+\vfill
+\hwsection{Section A \textperiodcentered\ Science 5.1 --- Metals and Non-metals}
+
+% -- A1 ---------------------------------------------------------------------
+% The meanings are the deck's write panels word for word (magnetic is the
+% plan's "pulled by a magnet"). Two are non-metal words: insulator, brittle.
+\qhead{A1}{The property words}
+
+\noindent\begin{minipage}{\textwidth}
+\noindent Write the \key{letter} of each word's meaning. Then circle \textbf{metal} or
+\textbf{non-metal}: which one does the word describe? The first one is done for you.
+
+\vspace{8pt}
+\noindent\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+  {\renewcommand{\arraystretch}{1.5}%
+  \begin{tabular}{|P{2.5cm}|C{1.3cm}|C{3.7cm}|}
+    \hline
+    \textbf{Word} & \textbf{Letter} & \textbf{It describes} \\ \hline
+    malleable \tall & \tl{F} & \tl{metal}\sep non-metal \\ \hline
+    ductile \tall & & metal\sep non-metal \\ \hline
+    shiny \tall & & metal\sep non-metal \\ \hline
+    sonorous \tall & & metal\sep non-metal \\ \hline
+    conductor \tall & & metal\sep non-metal \\ \hline
+    insulator \tall & & metal\sep non-metal \\ \hline
+    brittle \tall & & metal\sep non-metal \\ \hline
+    magnetic \tall & & metal\sep non-metal \\ \hline
+  \end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+  \begin{tcolorbox}[enhanced, colback=white, colframe=rulegray, boxrule=0.6pt,
+                    arc=5pt, left=9pt, right=6pt, top=8pt, bottom=8pt]
+  \renewcommand{\arraystretch}{1.25}%
+  \begin{tabular}{@{}l@{\ \ }R{6.1cm}@{}}
+    \textbf{A} & pulled by a magnet \\[10pt]
+    \textbf{B} & rings like a bell when you hit it \\[10pt]
+    \textbf{C} & can be pulled out into wires \\[10pt]
+    \textbf{D} & breaks easily when you hit it or drop it \\[10pt]
+    \textbf{E} & lets heat or electricity pass through it \\[10pt]
+    \textbf{F} & can be hammered into shape \\[10pt]
+    \textbf{G} & does not let heat or electricity pass through it \\[10pt]
+    \textbf{H} & reflects light, when new or polished \\
+  \end{tabular}
+  \end{tcolorbox}
+\end{minipage}
+\end{minipage}
+
+% -- A2 ---------------------------------------------------------------------
+% The deck's test bench with new samples. R is the trap: dull, but every
+% other test says metal (old metal goes dull; the panel says "when new or
+% polished"). (c) R is picked up by a magnet: iron, nickel or cobalt.
+\clearpage
+\qhead{A2}{Mr Bowen's new test bench}
+
+\noindent\begin{minipage}{\textwidth}
+\noindent Mr Bowen tests three new samples: \textbf{P}, \textbf{Q} and \textbf{R}. Read the
+results. Is each sample a \key{metal} or a \key{non-metal}? P is done for you.
+
+\vspace{3pt}
+\noindent{\color{cbblue}\textbf{Word help:}} \eng{a thud} = a dull sound; it does not
+ring
+
+\vspace{6pt}
+{\renewcommand{\arraystretch}{1.35}%
+\noindent\begin{tabular}{|C{1.35cm}|C{2.0cm}|C{2.3cm}|C{1.9cm}|C{3.3cm}|C{3.45cm}|}
+  \hline
+  \textbf{Sample} & \textbf{Look at it} & \textbf{Hammer it} & \textbf{Tap it} &
+    \textbf{Heat one end. The other end \ldots} & \textbf{Metal or non-metal?} \\ \hline
+  \textbf{P}\tall & shiny & goes flat & rings & gets hot & \tl{metal} \\ \hline
+  \textbf{Q}\tall & dull & shatters & a thud & stays cool & \\ \hline
+  \textbf{R}\tall & dull & goes flat & rings & gets hot & \\ \hline
+\end{tabular}}
+\end{minipage}
+
+\vspace{10pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(b)} R looks \textbf{dull}, but it is a metal. How can that be? Answer in
+full sentences. \\[3pt]
+Start: \eng{``R is a metal because \ldots\ \ It looks dull because \ldots''}
+\qlines{3}
+\end{minipage}
+
+\vspace{10pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(c)} A magnet picks up R. It does not pick up P. \textbf{Circle} every metal
+that R could be.
+
+\vspace{6pt}
+\centerline{\large copper \quad iron \quad aluminium \quad nickel \quad gold \quad cobalt}
+\end{minipage}
+
+% -- A3 ---------------------------------------------------------------------
+% Choose and say why: one property word in every answer. (c): glass rings
+% too (the deck's bottle), so the reason is sonorous AND not brittle.
+\vfill
+\qhead{A3}{Pick the material}
+
+\noindent\begin{minipage}{\textwidth}
+\noindent Circle the better material. Then write a full sentence with \key{because} and a
+\key{property word} from A1. Start: \eng{``\ldots\ is better because it is \ldots''}
+
+\vspace{3pt}
+\noindent{\color{cbblue}\textbf{Word help:}} \eng{a handle} = the part you hold \quad
+\eng{a pagoda} = a Buddhist temple
+\end{minipage}
+
+\vspace{6pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} the handle of a cooking pot \hfill steel \enspace or \enspace wood
+\qlines{2}
+\end{minipage}
+
+\vspace{6pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(b)} the wires inside a phone charger \hfill copper \enspace or \enspace plastic
+\qlines{2}
+\end{minipage}
+
+\vspace{6pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(c)} a big bell for a pagoda \hfill bronze \enspace or \enspace glass
+\qlines{2}
+\end{minipage}
+
+\vspace{6pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(d)} a fridge door that fridge magnets stick to \hfill steel \enspace or \enspace aluminium
+\qlines{2}
+\end{minipage}
+
+% ===========================================================================
+% SECTION B -- SCIENCE 5.2: COMPARING METALS AND NON-METALS
+% ===========================================================================
+\clearpage
+\hwsection{Section B \textperiodcentered\ Science 5.2 --- Comparing Metals and Non-metals}
+
+% -- B1 ---------------------------------------------------------------------
+% The deck's write panel, then three pairs: (a) and (c) are the deck's
+% opposites with new words, (b) uses 5.1's test-bench pair.
+\qhead{B1}{Whereas}
+
+\noindent\begin{minipage}{\textwidth}
+\begin{remember}
+  \textbf{Whereas:} joins two facts that are different. \\
+  Metals are shiny\textbf{, whereas} non-metals are dull.
+\end{remember}
+
+\noindent Join the two facts in \textbf{one} sentence with \key{whereas}. Put a
+\key{comma} before \emph{whereas}.
+\end{minipage}
+
+\vspace{8pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} Copper conducts electricity. \ Plastic does not conduct electricity.
+\qlines{2}
+\end{minipage}
+
+\vspace{8pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(b)} Iron is malleable. \ Sulfur is brittle.
+\qlines{2}
+\end{minipage}
+
+\vspace{8pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(c)} Most metals are solid at room temperature. \ Many non-metals are
+gases.
+\qlines{2}
+\end{minipage}
+
+\vspace{8pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(d)} Now write your own. Compare \textbf{gold} and \textbf{oxygen}.
+\qlines{3}
+\end{minipage}
+
+% -- B2 ---------------------------------------------------------------------
+% The deck's picture of the circuit (slide 11): cell on top, lamp bottom
+% left, two clips and the thing to test bottom right. Four labels, as in the
+% deck. (b) is Mr Bowen's broken lamp: touch the clips together first.
+\vfill
+\qhead{B2}{The test circuit}
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+  Write a word from the word bank in each box.
+
+  \vspace{6pt}
+  \begin{tikzpicture}[x=0.95cm, y=0.95cm,
+      wire/.style={draw=wirered, line width=2.2pt, rounded corners=9pt},
+      lab/.style={draw=cbteal, line width=0.9pt, rounded corners=3pt, fill=white,
+        minimum width=3.2cm, minimum height=0.85cm},
+      ld/.style={black!70, line width=0.8pt}]
+    % wires
+    \draw[wire] (4.1,4.2) -- (0.4,4.2) -- (0.4,0.6) -- (1.55,0.6);
+    \draw[wire, rounded corners=0pt] (2.45,0.6) -- (5.5,0.6);
+    \draw[wire] (8.5,0.6) -- (9.4,0.6) -- (9.4,4.2) -- (5.86,4.2);
+    % cell
+    \filldraw[fill=cbblue!35, draw=black, line width=1pt] (4.1,3.92) rectangle (5.7,4.48);
+    \filldraw[fill=cellgold, draw=black, line width=1pt] (4.1,3.92) rectangle (4.55,4.48);
+    \filldraw[fill=black!20, draw=black, line width=0.8pt] (5.7,4.1) rectangle (5.86,4.3);
+    % lamp
+    \filldraw[fill=black!12, draw=black, line width=0.9pt] (1.55,0.45) rectangle (2.45,0.75);
+    \filldraw[fill=black!25, draw=black, line width=0.9pt] (1.8,0.75) rectangle (2.2,0.98);
+    \filldraw[fill=yellow!10, draw=black, line width=1pt] (2.0,1.5) circle (0.55);
+    \draw[black!80, line width=0.8pt] (1.87,0.98) -- (1.87,1.42) -- (1.94,1.6) -- (2.0,1.42)
+      -- (2.06,1.6) -- (2.13,1.42) -- (2.13,0.98);
+    % the nail being tested
+    \filldraw[fill=black!35, draw=black, line width=0.7pt] (6.45,0.55) rectangle (7.6,0.65);
+    \filldraw[fill=black!45, draw=black, line width=0.7pt] (6.35,0.47) rectangle (6.45,0.73);
+    \filldraw[fill=black!35, draw=black, line width=0.7pt] (7.6,0.55) -- (7.8,0.6) -- (7.6,0.65) -- cycle;
+    % crocodile clips
+    \filldraw[fill=wirered, draw=black, line width=0.8pt] (5.45,0.42) rectangle (5.75,0.78);
+    \filldraw[fill=black!20, draw=black, line width=0.8pt] (5.75,0.45) -- (5.75,0.75) --
+      (6.25,0.75) -- (6.62,0.64) -- (6.62,0.56) -- (6.25,0.45) -- cycle;
+    \draw[black, line width=0.6pt] (6.0,0.6) -- (6.62,0.6);
+    \filldraw[fill=wirered, draw=black, line width=0.8pt] (8.25,0.42) rectangle (8.55,0.78);
+    \filldraw[fill=black!20, draw=black, line width=0.8pt] (8.25,0.45) -- (8.25,0.75) --
+      (7.75,0.75) -- (7.38,0.64) -- (7.38,0.56) -- (7.75,0.45) -- cycle;
+    \draw[black, line width=0.6pt] (8.0,0.6) -- (7.38,0.6);
+    % label boxes and leaders
+    \node[lab] (L1) at (4.9,5.45) {};
+    \draw[ld] (L1.south) -- (4.9,4.5); \fill (4.9,4.5) circle (1.6pt);
+    \node[lab] (L2) at (2.0,-0.6) {};
+    \draw[ld] (L2.north) -- (2.0,0.47); \fill (2.0,0.47) circle (1.6pt);
+    \node[lab] (L3) at (7.0,2.45) {};
+    \draw[ld] (L3.south) -- (6.1,0.77); \fill (6.1,0.77) circle (1.6pt);
+    \draw[ld] (L3.south) -- (7.9,0.77); \fill (7.9,0.77) circle (1.6pt);
+    \node[lab] (L4) at (7.0,-0.6) {};
+    \draw[ld] (L4.north) -- (7.0,0.54); \fill (7.0,0.54) circle (1.6pt);
+  \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}
+  \begin{tcolorbox}[enhanced, colback=white, colframe=rulegray, boxrule=0.6pt,
+                    arc=5pt, left=8pt, right=8pt, top=4pt, bottom=4pt]
+  \raggedright\textbf{Word bank} \\[2pt]
+  cell \qquad lamp \\ crocodile clips \\ material to test
+  \end{tcolorbox}
+
+  \vspace{6pt}
+  \raggedright
+  \textbf{(b)} Before he tests the nail, Mr Bowen touches the two crocodile clips
+  \textbf{together}. Why? \\[3pt]
+  Start: \eng{``He checks that \ldots''}
+  \qlines{3}
+\end{minipage}
+\end{minipage}
+
+% -- B3 ---------------------------------------------------------------------
+% The deck's Lamp on or off? with new things. (d) pencil lead is graphite:
+% lamp ON, non-metal. (e) the painted can: lamp OFF, metal -- the paint
+% stops the contact (the deck's rusty nail, slide 10).
+\clearpage
+\qhead{B3}{Lamp on or off?}
+
+\noindent\begin{minipage}{\textwidth}
+\noindent Mr Bowen puts each thing between the crocodile clips. Does the lamp light?
+Write \key{on} or \key{off}. Then write \key{metal} or \key{non-metal}. (a) is done for
+you.
+
+\vspace{6pt}
+{\renewcommand{\arraystretch}{1.3}\renewcommand{\tall}{\rule[-0.7em]{0pt}{2.25em}}%
+\noindent\begin{tabularx}{\textwidth}{|L|C{2.3cm}|C{2.9cm}|C{3.6cm}|}
+  \hline
+  \textbf{Thing} & \textbf{Made of} & \textbf{Lamp on or off?} &
+    \textbf{Metal or non-metal?} \\ \hline
+  \textbf{(a)} a chopstick\tall & wood & \tl{off} & \tl{non-metal} \\ \hline
+  \textbf{(b)} a spoon\tall & steel & & \\ \hline
+  \textbf{(c)} a marble\tall & glass & & \\ \hline
+  \textbf{(d)} the lead of a pencil\tall & graphite & & \\ \hline
+  \textbf{(e)} a can, clips on its \textbf{paint}\tall & aluminium & & \\ \hline
+\end{tabularx}}
+\end{minipage}
+
+\vspace{10pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(f)} The can in (e) is a metal, but the lamp does not light. Why? How can
+Mr Bowen fix it? Use the word \key{contact}.
+\qlines{3}
+\end{minipage}
+
+% -- B4 ---------------------------------------------------------------------
+% The deck's Solid, Liquid or Gas? with new substances. Gallium (about
+% 30 C) is solid at 25 C and melts on a 35 C afternoon. X is iodine:
+% shiny, brittle, no current, 114 / 184 C. (d) is "one clue is not
+% enough" (5.1 slide 8).
+\vfill
+\qhead{B4}{Solid, liquid or gas?}
+
+\noindent\begin{minipage}{\textwidth}
+\noindent{\color{cborange}\textbf{Remember:}} below the \textbf{melting point}:
+\textbf{solid} \sep between: \textbf{liquid} \sep above the \textbf{boiling
+point}: \textbf{gas}
+
+\vspace{4pt}
+\noindent\textbf{(a)} Is each substance a solid, a liquid or a gas at \textbf{25\,\textdegree C}?
+Copper is done for you.
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.3}\renewcommand{\tall}{\rule[-0.7em]{0pt}{2.25em}}%
+\noindent\begin{tabularx}{\textwidth}{|L|C{3.3cm}|C{3.3cm}|C{4.0cm}|}
+  \hline
+  \textbf{Substance} & \textbf{Melting point} & \textbf{Boiling point} &
+    \textbf{At 25\,\textdegree C it is a \ldots} \\ \hline
+  copper\tall & 1085\,\textdegree C & 2562\,\textdegree C & \tl{solid} \\ \hline
+  nitrogen\tall & $-210$\,\textdegree C & $-196$\,\textdegree C & \\ \hline
+  water\tall & 0\,\textdegree C & 100\,\textdegree C & \\ \hline
+  gallium\tall & 30\,\textdegree C & 2400\,\textdegree C & \\ \hline
+  substance X\tall & 114\,\textdegree C & 184\,\textdegree C & \\ \hline
+\end{tabularx}}
+\end{minipage}
+
+\vspace{10pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(b)} On a \textbf{35\,\textdegree C} afternoon, which substance changes?
+Into what? \ \blank[5.4cm]
+\end{minipage}
+
+\vspace{12pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(c)} Substance X is made of grey-black crystals that are
+\textbf{shiny}. They \textbf{shatter} when you hit them. In the test circuit, the lamp
+stays \textbf{off}.
+
+\vspace{3pt}
+Mr Bowen says: \emph{``X is shiny, so it is a metal.''} Is he right? Give \textbf{two}
+reasons in full sentences.
+\qlines{3}
+\end{minipage}
+
+% ===========================================================================
+% SECTION C -- MATHS 7.2: ADDING MIXED NUMBERS
+% ===========================================================================
+\clearpage
+\hwsection{Section C \textperiodcentered\ Maths 7.2 --- Adding Mixed Numbers}
+
+\begin{remember}[How to add mixed numbers]
+  \textbf{1} Add the \textbf{whole numbers}. \quad
+  \textbf{2} Add the \textbf{fractions}. \quad
+  \textbf{3} Put them together.
+
+  \vspace{2pt}
+  \splitdiag{}{\mx{3}{2}{5}}{\mx{4}{1}{5}}{3}{\fr{2}{5}}{4}{\fr{1}{5}}{7}{\fr{3}{5}}%
+    {\mx{7}{3}{5}}
+\end{remember}
+
+% -- C1 ---------------------------------------------------------------------
+% Estimate first (Workbook 7.2's tip). (c) and (d) are the traps: the
+% fractions make more than 1, so the answer is past the next whole number.
+\vfill
+\qhead{C1}{Estimate first}
+
+\noindent\begin{minipage}{\textwidth}
+\noindent{\color{cbblue}\textbf{Word help:}} \eng{estimate} = a quick answer
+\qquad \eng{between 5 and 6} = more than 5, less than 6
+
+\vspace{6pt}
+\noindent\begin{minipage}[c]{0.5\textwidth}
+  Add the whole numbers. Are the two fractions together \textbf{less than 1} or
+  \textbf{more than 1}? Circle one. Then write the two whole numbers the answer is
+  \key{between}. (a) is done for you.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+  \centering
+  \begin{tikzpicture}[x=1.2cm, y=1cm]
+    \fill[cbteal!20] (5,-0.15) rectangle (6,0.15);
+    \draw[black!70, line width=0.9pt] (2.65,0) -- (8.35,0);
+    \foreach \n in {3,...,8} {
+      \draw[black!70, line width=0.9pt] (\n,-0.17) -- (\n,0.17);
+      \node[below=2pt, font=\small] at (\n,-0.17) {\n};
+    }
+    \node[above=3pt, font=\small\bfseries, text=cbteal] at (5.5,0.15)
+      {(a) is in here};
+  \end{tikzpicture}
+
+  \vspace{4pt}
+  \raggedright{\small\color{cbblue}\textbf{Tip:} two fractions that are both
+  \textbf{more than a half} make \textbf{more than 1}.}
+\end{minipage}
+
+\vspace{6pt}
+{\renewcommand{\arraystretch}{1.3}%
+\noindent\begin{tabular}{|l|C{3.2cm}|C{4.9cm}|C{4.85cm}|}
+  \hline
+  & \textbf{Add the wholes} & \textbf{The fractions together} &
+    \textbf{It is between} \\ \hline
+  \rule{0pt}{2.3em}\textbf{(a)} \ $\mx{2}{1}{5} + \mx{3}{2}{5}$ & \tl{2 + 3 = 5} &
+    \tl{less than 1}\sep more than 1 & \tl{5} \ and \ \tl{6} \\[13pt] \hline
+  \rule{0pt}{2.3em}\textbf{(b)} \ $\mx{6}{1}{4} + \mx{2}{1}{2}$ & &
+    less than 1\sep more than 1 & \blank[0.9cm] \ and \ \blank[0.9cm] \\[13pt] \hline
+  \rule{0pt}{2.3em}\textbf{(c)} \ $\mx{3}{3}{4} + \mx{2}{3}{4}$ & &
+    less than 1\sep more than 1 & \blank[0.9cm] \ and \ \blank[0.9cm] \\[13pt] \hline
+  \rule{0pt}{2.3em}\textbf{(d)} \ $\mx{2}{5}{6} + \mx{4}{2}{3}$ & &
+    less than 1\sep more than 1 & \blank[0.9cm] \ and \ \blank[0.9cm] \\[13pt] \hline
+\end{tabular}}
+\end{minipage}
+
+% -- C2 ---------------------------------------------------------------------
+% Same denominators, no carrying, nothing to simplify (that is C3 and C4).
+\vfill
+\qhead{C2}{Split it}
+
+\noindent\begin{minipage}{\textwidth}
+\noindent Fill every box, like the orange box at the top of this page.
+
+\vspace{6pt}
+\splitdiag{}{\mx{1}{1}{7}}{\mx{6}{3}{7}}{}{\fbar}{}{\fbar}{}{\fbar}{\mbar}
+\end{minipage}
+
+% -- C3 ---------------------------------------------------------------------
+% The three steps as a table (Workbook 7.2 Question 6's layout). Every
+% fraction part needs simplifying; (c) 6/12 tempts "3/6" (not finished).
+\clearpage
+\qhead{C3}{Simplest form}
+
+\noindent\begin{minipage}{\textwidth}
+\begin{remember}[Simplest form]
+  Divide the top and the bottom by the \textbf{same number}. \\[4pt]
+  $\fr{6}{8} =\fr{6 \div 2}{8 \div 2} = \fr{3}{4}$, \ so \ $\mx{5}{6}{8} = \mx{5}{3}{4}$
+\end{remember}
+
+\noindent Add. Write each answer in its \key{simplest form}. (a) is done for you.
+
+\vspace{6pt}
+{\renewcommand{\arraystretch}{1.3}%
+\noindent\begin{tabular}{|P{3.3cm}|C{2.5cm}|C{6.0cm}|C{3.4cm}|}
+  \hline
+  & \textbf{1} \ Wholes & \textbf{2} \ Fractions & \textbf{3} \ Answer \\ \hline
+  \rule{0pt}{2.6em}\textbf{(a)} \ $\mx{2}{1}{8} + \mx{4}{5}{8}$ & $\tm{2 + 4 = 6}$ &
+    $\tm{\fr{1}{8} + \fr{5}{8} = \fr{6}{8} = \fr{3}{4}}$ & $\tm{\mx{6}{3}{4}}$ \\[21pt] \hline
+  \rule{0pt}{2.6em}\textbf{(b)} \ $\mx{1}{3}{10} + \mx{5}{1}{10}$ & & & \\[21pt] \hline
+  \rule{0pt}{2.6em}\textbf{(c)} \ $\mx{3}{5}{12} + \mx{4}{1}{12}$ & & & \\[21pt] \hline
+  \rule{0pt}{2.6em}\textbf{(d)} \ $\mx{2}{2}{9} + \mx{6}{4}{9}$ & & & \\[21pt] \hline
+\end{tabular}}
+\end{minipage}
+
+% -- C4 ---------------------------------------------------------------------
+% Carry a whole. (b) carries AND simplifies; (c) has no whole number in
+% its second fraction.
+\vfill
+\qhead{C4}{More than one whole}
+
+\noindent\begin{minipage}{\textwidth}
+\begin{remember}[When the fractions make more than 1]
+  Change the fraction to a mixed number. Then add it to the whole number. \\[4pt]
+  $\mx{3}{4}{5} + \mx{2}{3}{5}$: \quad $3 + 2 = 5$ \quad and \quad
+  $\fr{4}{5} + \fr{3}{5} = \fr{7}{5} = \mx{1}{2}{5}$, \quad so \quad
+  $5 + \mx{1}{2}{5} = \mx{6}{2}{5}$
+\end{remember}
+
+\noindent Add. Write each answer as a mixed number in its simplest form.
+
+\vspace{6pt}
+{\renewcommand{\arraystretch}{1.3}%
+\noindent\begin{tabular}{|P{3.3cm}|C{2.5cm}|C{6.0cm}|C{3.4cm}|}
+  \hline
+  & \textbf{1} \ Wholes & \textbf{2} \ Fractions & \textbf{3} \ Answer \\ \hline
+  \rule{0pt}{2.6em}\textbf{(a)} \ $\mx{4}{5}{7} + \mx{1}{4}{7}$ & & & \\[23pt] \hline
+  \rule{0pt}{2.6em}\textbf{(b)} \ $\mx{2}{7}{9} + \mx{6}{8}{9}$ & & & \\[23pt] \hline
+  \rule{0pt}{2.6em}\textbf{(c)} \ $\mx{7}{3}{4} + \fr{3}{4}$ & & & \\[23pt] \hline
+\end{tabular}}
+\end{minipage}
+
+% -- C5 ---------------------------------------------------------------------
+% Different denominators, easy ones only (the teacher's choice): one bottom
+% is a multiple of the other in (a)-(c); (d) needs sixths for both, then a
+% carry -- the hardest item in the packet.
+\clearpage
+\qhead{C5}{Different bottoms}
+
+\noindent\begin{minipage}{\textwidth}
+\begin{remember}[Different denominators (bottom numbers)]
+  Make the bottoms the \textbf{same} first. \qquad
+  $\fr{1}{2} + \fr{1}{4}$: \ \ $\fr{1}{2} = \fr{2}{4}$, \ so \
+  $\fr{2}{4} + \fr{1}{4} = \fr{3}{4}$
+\end{remember}
+
+\noindent Add. Write each answer as a mixed number in its simplest form. (a) is done for
+you.
+
+\vspace{6pt}
+{\renewcommand{\arraystretch}{1.3}%
+\noindent\begin{tabular}{|P{3.3cm}|C{2.5cm}|C{6.0cm}|C{3.4cm}|}
+  \hline
+  & \textbf{1} \ Wholes & \textbf{2} \ Fractions & \textbf{3} \ Answer \\ \hline
+  \rule{0pt}{2.6em}\textbf{(a)} \ $\mx{2}{1}{2} + \mx{1}{1}{4}$ & $\tm{2 + 1 = 3}$ &
+    $\tm{\fr{2}{4} + \fr{1}{4} = \fr{3}{4}}$ & $\tm{\mx{3}{3}{4}}$ \\[11pt] \hline
+  \rule{0pt}{2.6em}\textbf{(b)} \ $\mx{3}{1}{3} + \mx{4}{1}{6}$ & & & \\[11pt] \hline
+  \rule{0pt}{2.6em}\textbf{(c)} \ $\mx{1}{3}{8} + \mx{5}{1}{4}$ & & & \\[11pt] \hline
+  \rule{0pt}{2.6em}\textbf{(d)} \ $\mx{4}{2}{3} + \mx{2}{1}{2}$ & &
+    {\small\color{black!60}Hint: change both to sixths.} & \\[11pt] \hline
+\end{tabular}}
+\end{minipage}
+
+% -- C6 ---------------------------------------------------------------------
+% (a) 8 1/4 km, (b) 4 1/8 kg, (c) 6 1/6 fish: not enough. Mr Bowen's cat is
+% from the 7.1 deck. (c) cannot be settled by C1's estimate (1/3 is less
+% than a half), so it has to be worked out.
+\vfill
+\qhead{C6}{Word problems}
+
+\noindent\begin{minipage}{\textwidth}
+\noindent{\color{cbblue}\textbf{Word help:}} \eng{altogether}, \eng{total} = all added
+together \qquad \eng{enough} = as much as you need
+
+\vspace{8pt}
+\noindent\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\raggedright
+  \textbf{(a)} Mr Bowen cycles $\mx{4}{1}{2}$ km to the beach. Then he cycles
+  $\mx{3}{3}{4}$ km along the beach. How far does he cycle \textbf{altogether}?
+  \begin{workspace}[2.5cm]\end{workspace}
+  Answer: \blank[3.0cm] km
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\raggedright
+  \textbf{(b)} Mr Bowen buys $\mx{1}{3}{4}$ kg of mangoes and $\mx{2}{3}{8}$ kg of
+  rambutans. What is the \textbf{total mass} of the fruit?
+  \begin{workspace}[2.5cm]\end{workspace}
+  Answer: \blank[3.0cm] kg
+\end{minipage}
+\end{minipage}
+
+\vspace{12pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(c)} Mr Bowen's cat eats $\mx{2}{1}{3}$ fish on Saturday and
+$\mx{3}{5}{6}$ fish on Sunday. Mr Bowen bought \textbf{6} fish for the weekend. Did he
+buy \textbf{enough}? Show your working, then answer in a full sentence.
+\begin{workspace}[2.2cm]\end{workspace}
+\vspace{-6pt}
+\qlines{1}
+\end{minipage}
+
+% -- C7 ---------------------------------------------------------------------
+% Three classic errors and one right answer: (1) adds the bottoms, (2) not
+% finished -- an improper fraction inside a mixed number, (3) right,
+% (4) different bottoms, tops and bottoms added.
+\clearpage
+\qhead{C7}{Mr Bowen's homework}
+
+\noindent\begin{minipage}{\textwidth}
+\noindent Mr Bowen did his mixed numbers homework. Is each answer \textbf{right} or
+\textbf{wrong}? If it is wrong, write the correct answer and say what he did wrong.
+
+\vspace{6pt}
+{\renewcommand{\arraystretch}{1.5}%
+\noindent\begin{tabularx}{\textwidth}{|C{4.0cm}|C{2.0cm}|C{2.5cm}|L|}
+  \hline
+  \textbf{His answer} & \textbf{Right or wrong?} & \textbf{Correct answer} &
+    \textbf{What did he do wrong?} \\ \hline
+  \rule{0pt}{3.0em}$\mx{2}{1}{5} + \mx{3}{2}{5} = \mx{5}{3}{10}$ & & & \\[28pt] \hline
+  \rule{0pt}{3.0em}$\mx{4}{3}{4} + \mx{1}{3}{4} = \mx{5}{6}{4}$ & & & \\[28pt] \hline
+  \rule{0pt}{3.0em}$\mx{6}{2}{7} + \mx{1}{3}{7} = \mx{7}{5}{7}$ & & & \\[28pt] \hline
+  \rule{0pt}{3.0em}$\mx{3}{1}{2} + \mx{2}{1}{4} = \mx{5}{2}{6}$ & & & \\[28pt] \hline
+\end{tabularx}}
+\end{minipage}
+
+% -- C8 ---------------------------------------------------------------------
+% Calculation -> English: the best question in the format. The answer must
+% be the total of two measured amounts.
+\vfill
+\qhead[cbgreen]{C8}{Now you write the question}
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} Write a word problem. Its answer must be this calculation:
+
+\vspace{6pt}
+\centerline{\expr{\mx{2}{1}{2} + \mx{1}{3}{4} = \mx{4}{1}{4}}}
+
+\vspace{8pt}
+\noindent Tick each rule when your question follows it: \\[4pt]
+\tickbox\ a \textbf{measure}: km, kg, litres or hours
+\hfill\tickbox\ uses \textbf{altogether} or \textbf{total}
+\hfill\tickbox\ ends with a \textbf{?}
+\qlines{5}
+\end{minipage}
+
+\vspace{12pt}
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{(b)} Now answer your question in a \textbf{full sentence}.
+\qlines{2}
+\end{minipage}
+
+% ===========================================================================
+% ANSWER KEY -- TEACHER COPY ONLY
+% ===========================================================================
+\ifkey
+\clearpage
+
+\hwsection[cbred]{Answer Key --- Teacher Copy}
+
+\linespread{1.0}\selectfont
+\setlist[enumerate]{itemsep=2pt, topsep=3pt, leftmargin=*}
+
+\qhead[cbred]{A1}{The property words}
+\noindent ductile C, shiny H, sonorous B, conductor E, insulator G, brittle D,
+magnetic A. Metal: malleable, ductile, shiny, sonorous, conductor, magnetic.
+Non-metal: insulator, brittle.
+
+\smallskip
+\noindent{\small Magnetic is a metal word, but only iron, steel, nickel and cobalt
+(5.1 slide 13); a student who circles both has a point worth hearing. Expect E and G
+swapped: the only difference is \emph{does not}.}
+
+\qhead[cbred]{A2}{Mr Bowen's new test bench}
+\noindent Q non-metal. \ R metal. \quad (b) e.g. ``R is a metal because it goes flat
+(malleable), it rings (sonorous) and it conducts heat. It looks dull because it is old:
+old metal goes dull on the outside. If you polish it, it will shine.'' \quad
+(c) iron, nickel, cobalt.
+
+\smallskip
+\noindent{\small (b) Expect ``R is a non-metal because it is dull'': that is 5.1's
+\emph{one clue is not enough} (slide 8), and the write panel says shiny \emph{when new
+or polished}. (c) Students who circle copper, aluminium or gold still think every metal
+is magnetic (the can vote, slide 12). Steel would also be right; it is not in the
+list.}
+
+\qhead[cbred]{A3}{Pick the material}
+\noindent (a) Wood: an insulator, so the handle stays cool. \ (b) Copper: a
+conductor (and ductile, so it can be pulled into wires). \ (c) Bronze: sonorous, and
+it does not shatter. \ (d) Steel: magnetic (steel is mostly iron).
+
+\smallskip
+\noindent{\small Check every answer has \emph{because} and a property word.
+(b): ``plastic is an insulator'' is true but chooses the wrong part --- the plastic
+is the cover, the wires inside must conduct. (c) is the thinking one: glass rings
+too (the bottle vote), so ``bronze is sonorous'' alone does not separate them; the
+full answer says glass is brittle. (d) catches ``all metals are magnetic'' again.}
+
+\qhead[cbred]{B1}{Whereas}
+\noindent (a) Copper conducts electricity, whereas plastic does not. \
+(b) Iron is malleable, whereas sulfur is brittle. \
+(c) Most metals are solid at room temperature, whereas many non-metals are gases. \
+(d) e.g. Gold is a solid at room temperature, whereas oxygen is a gas. / Gold
+conducts electricity, whereas oxygen does not.
+
+\smallskip
+\noindent{\small Check: one sentence, a comma before \emph{whereas}, and two facts
+that are different. The usual errors are two sentences (``\ldots electricity.
+Whereas plastic \ldots'') and \emph{whereas} joining two facts that agree. In (d),
+``gold is shiny, whereas oxygen is dull'' is weak: oxygen is an invisible gas.}
+
+\qhead[cbred]{B2}{The test circuit}
+\noindent Top box: cell. \ Left box: lamp. \ Middle box (two lines): crocodile
+clips. \ Right box: material to test. \quad (b) He checks that the lamp works and
+the circuit is complete: with the clips touching, the lamp must light.
+
+\smallskip
+\noindent{\small (b) is Mr Bowen's broken lamp (5.2 slides 9--10): without the check
+every material looks like a non-metal. ``To see if it is a metal'' misses the point;
+ask what it would mean if the lamp stayed off.}
+
+\qhead[cbred]{B3}{Lamp on or off?}
+\noindent (b) on, metal \quad (c) off, non-metal \quad (d) \textbf{on, non-metal}
+\quad (e) \textbf{off, metal} \quad (f) The paint does not conduct electricity, so
+the clips do not make good contact with the metal. Rub (or scrape) the paint off
+where the clips go; then the lamp lights.
+
+\smallskip
+\noindent{\small (d) and (e) are the traps, one each way. (d) graphite: a student
+who writes \emph{metal} has used the lamp as the only clue (slide 12's pencil lead).
+(e) is the deck's rusty nail with paint instead of rust.}
+
+\qhead[cbred]{B4}{Solid, liquid or gas?}
+\noindent (a) nitrogen gas, water liquid, gallium solid, substance X solid. \quad
+(b) Gallium: it melts and becomes a liquid ($30 < 35$). \quad (c) No. X is shiny,
+but it shatters (it is brittle) and it does not conduct electricity. Those are
+non-metal properties; one clue is not enough. (X is iodine, a non-metal.)
+
+\smallskip
+\noindent{\small Nitrogen: students who miss the minus signs compare 25 with 210 and
+say solid --- read the row aloud, ``minus two hundred and ten''. Gallium: 25 is below
+30, so solid, however close it looks. (c) wants two reasons, both from the
+description.}
+
+\qhead[cbred]{C1}{Estimate first}
+\noindent (b) 8, less than 1, 8 and 9 \quad (c) 5, more than 1, 6 and 7 \quad
+(d) 6, more than 1, 7 and 8
+
+\smallskip
+\noindent{\small (c) and (d) are the traps: a student who writes ``5 and 6'' for (c)
+has added the wholes and stopped. $\fr{3}{4} + \fr{3}{4} = \mx{1}{1}{2}$, so (c) is
+$\mx{6}{1}{2}$. (d) mixes denominators, but the estimate needs only ``more than a
+half'' twice; the exact answer is $\mx{7}{1}{2}$.}
+
+\qhead[cbred]{C2}{Split it}
+\noindent $1 + 6 = 7$, \ $\fr{1}{7} + \fr{3}{7} = \fr{4}{7}$, \ $\mx{7}{4}{7}$
+
+\smallskip
+\noindent{\small The error to look for is $\fr{4}{14}$: adding the bottoms too.}
+
+\qhead[cbred]{C3}{Simplest form}
+\noindent (b) 6; \ $\fr{4}{10} = \fr{2}{5}$; \ $\mx{6}{2}{5}$ \quad
+(c) 7; \ $\fr{6}{12} = \fr{1}{2}$; \ $\mx{7}{1}{2}$ \quad
+(d) 8; \ $\fr{6}{9} = \fr{2}{3}$; \ $\mx{8}{2}{3}$
+
+\smallskip
+\noindent{\small (c): $\fr{3}{6}$ is equal but not finished --- divide again (or by 6
+at once). A student who adds the bottoms (``$\fr{4}{20}$'') has not read the how-to
+box on page 5.}
+
+\qhead[cbred]{C4}{More than one whole}
+\noindent (a) 5; \ $\fr{9}{7} = \mx{1}{2}{7}$; \ $\mx{6}{2}{7}$ \quad
+(b) 8; \ $\fr{15}{9} = \mx{1}{6}{9} = \mx{1}{2}{3}$; \ $\mx{9}{2}{3}$ \quad
+(c) 7; \ $\fr{6}{4} = \mx{1}{2}{4} = \mx{1}{1}{2}$; \ $\mx{8}{1}{2}$
+
+\smallskip
+\noindent{\small Expect $\mx{5}{9}{7}$ as a final answer: an improper fraction
+inside a mixed number (C7 row 2 is the same error). (b) needs the carry \emph{and}
+the simplest form. (c) has no whole number in $\fr{3}{4}$; some will write $7 + 3$.}
+
+\qhead[cbred]{C5}{Different bottoms}
+\noindent (b) 7; \ $\fr{2}{6} + \fr{1}{6} = \fr{3}{6} = \fr{1}{2}$; \ $\mx{7}{1}{2}$
+\quad (c) 6; \ $\fr{3}{8} + \fr{2}{8} = \fr{5}{8}$; \ $\mx{6}{5}{8}$ \quad
+(d) 6; \ $\fr{4}{6} + \fr{3}{6} = \fr{7}{6} = \mx{1}{1}{6}$; \ $\mx{7}{1}{6}$
+
+\smallskip
+\noindent{\small The error is adding tops and bottoms: $\fr{1}{3} + \fr{1}{6} =
+\fr{2}{9}$ (C7 row 4). (c): some change $\fr{3}{8}$ instead of $\fr{1}{4}$. (d) is the
+hardest item in the packet: both fractions change, then a carry. Discuss it in class
+rather than mark it.}
+
+\qhead[cbred]{C6}{Word problems}
+\noindent (a) $\mx{4}{1}{2} + \mx{3}{3}{4} = 7 + \fr{2}{4} + \fr{3}{4} = \mx{7}{5}{4}
+= \mx{8}{1}{4}$ km \quad
+(b) $\mx{1}{3}{4} + \mx{2}{3}{8} = 3 + \fr{6}{8} + \fr{3}{8} = \mx{3}{9}{8} =
+\mx{4}{1}{8}$ kg \quad
+(c) $\mx{2}{1}{3} + \mx{3}{5}{6} = 5 + \fr{2}{6} + \fr{5}{6} = \mx{5}{7}{6} =
+\mx{6}{1}{6}$ fish. No: the cat eats $\mx{6}{1}{6}$ fish, which is more than 6. He is
+$\fr{1}{6}$ of a fish short.
+
+\smallskip
+\noindent{\small (c) cannot be settled by C1's estimate ($\fr{1}{3}$ is less than a
+half, $\fr{5}{6}$ more), so it has to be worked out. A student who stops at
+$\mx{5}{7}{6}$ will say ``yes, about 5''.}
+
+\qhead[cbred]{C7}{Mr Bowen's homework}
+\noindent Row 1 wrong: he added the bottoms; $\mx{5}{3}{5}$. \ Row 2 wrong (not
+finished): $\fr{6}{4} = \mx{1}{1}{2}$, so $\mx{6}{1}{2}$. \ Row 3 \textbf{right}. \
+Row 4 wrong: different bottoms, he added the tops and the bottoms; $\fr{1}{2} =
+\fr{2}{4}$, so $\mx{5}{3}{4}$.
+
+\smallskip
+\noindent{\small Row 2 is equal to the right answer, so some will mark it right.
+Accept ``right but not finished'' with $\mx{6}{1}{2}$: a mixed number keeps a fraction
+smaller than 1. Many will mark row 3 wrong because they expect every row to be
+wrong.}
+
+\qhead[cbred]{C8}{Write the question}
+\noindent{\small Check the conditions in order: a real thing measured in km, kg,
+litres or hours; the two amounts $\mx{2}{1}{2}$ and $\mx{1}{3}{4}$; it asks for the
+total (altogether / total); a question mark. A model: ``Mr Bowen walks $\mx{2}{1}{2}$ km
+to the market and $\mx{1}{3}{4}$ km to the beach. How far does he walk altogether?''
+--- ``He walks $\mx{4}{1}{4}$ km altogether.'' Watch for ``how much more'' (that is
+subtraction) and answers with no unit.}
+\fi
+
+\end{document}
