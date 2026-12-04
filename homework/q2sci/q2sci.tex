@@ -1,0 +1,1579 @@
+% homework/q2sci/q2sci.tex
+% Year 7 - Quarter 2 Science Study Guide: Units 3, 4 and 5 (5.1-5.5).
+%
+% Goes out before the Science Quarter 2 Assessment (50 marks, Units 3-5.5).
+% The assessment lives OUTSIDE this repo, in Desktop\Y7Tests\Science\
+% Q2-Assessment, because this repo is public. This guide practises the SKILLS
+% it tests with NEW items: none of its questions and none of its contexts (no
+% TV energy diagram, no stone and feather in a vacuum tube, no penguin key, no
+% butterflies, no mule tick, no snake key, no element X, no splash, no planet
+% mass-and-gravity table, no hazard symbol-to-name matching, no alloy /
+% compound / element definitions to match). If you edit either, check the
+% guide has not become its answer sheet.
+%
+% The teacher asked (4 December 2026): "go thru every unit (and sub units) we
+% covered this quarter, give the topics in each unit/subunit. Give a set of
+% practice questions. be thorough, but make this student facing and in the
+% format of my homework". The first build gave every lesson its own page (26
+% pages); he found that too long for Year 7 and asked for 14 pages, without
+% clean page breaks for every unit. So each unit is:
+%   * What you need to know -- every lesson's copy-down panels (its "write"
+%     notes) in the deck's own words, condensed, in two columns. Source:
+%     classroom/content/y7-science/ in PRA Learn. 5.6 was not taught.
+%   * Practice -- the strongest questions, Focus / Practice / Challenge.
+% Five items cover skills the assessment tests that the first build did not
+% practise: element / compound / alloy particle pictures (C4), a pattern in
+% data (A5 c), heating safely in an evaporating basin (C6 c), measuring
+% equipment (B7 c) and the oxidising sign (C8).
+%
+% MARKS. Unlike the homework packets (house style: no marks), every part has
+% its marks in brackets, as on the assessment. No totals. Approved on the
+% outline.
+%
+% QUESTION NUMBERS are a counter per section (\q{label}{title}{level}); the
+% key refers to them with \ref.
+%
+% The hazard signs in images/ are the UN GHS pictograms (public domain). Four
+% are hw15's files; ghs-oxidising.pdf is drawn from the 5.5 deck's SVG path
+% data by images/ghs-oxidising.tex.
+%
+% House style is shared: see homework/hw-style.tex. Headings are green, as
+% q1sci. Source is pure ASCII on purpose. Edit it with an editor, not a
+% shell script: shells mangle the backslashes.
+%
+% Build:  pwsh .claude/skills/new-homework/scripts/build-hw.ps1 q2sci
+
+\documentclass[12pt,a4paper]{article}
+
+% -- Answer key switch -------------------------------------------------------
+\newif\ifkey
+\ifdefined\TEACHER\keytrue\else
+  \keyfalse        % \keyfalse = student copy   |   \keytrue = teacher copy
+\fi
+
+% -- House style -------------------------------------------------------------
+\input{../hw-style.tex}
+\usetikzlibrary{calc,decorations.pathmorphing}
+
+% -- Per-packet running head -------------------------------------------------
+\fancyhead[L]{\small\color{black!55}Year 7\sep Science Q2 Study Guide}
+\fancyhead[R]{}
+\renewcommand{\headrule}{\vspace{2pt}\hbox to\headwidth{\color{cbgreen!45}\leaders\hrule height 1.2pt\hfill}}
+
+% -- Writing lines that will not be split -------------------------------------
+\newcommand{\qlines}[1]{\par\needspace{\numexpr#1+1\relax\baselineskip}\wlines{#1}}
+
+% -- Columns -------------------------------------------------------------------
+% \leavevmode: a cell that starts with \color otherwise drops a line (hw15).
+\newcolumntype{L}{>{\raggedright\arraybackslash\leavevmode}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash\leavevmode}p{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash\leavevmode}p{#1}}
+
+% -- The three levels (as q1sci) ----------------------------------------------
+\newcommand{\levtag}[2]{%
+  \tcbox[on line, colback=white, colframe=#1, boxrule=0.9pt, arc=3pt,
+         left=5pt, right=5pt, top=1.5pt, bottom=1.5pt]%
+        {\footnotesize\bfseries\color{#1}#2}}
+\newcommand{\focus}{\levtag{cbgreen}{FOCUS}}
+\newcommand{\practice}{\levtag{cbteal}{PRACTICE}}
+\newcommand{\challenge}{\levtag{cbred}{CHALLENGE}}
+
+% -- Numbered questions: A1, A2 ... per section --------------------------------
+\newcounter{qn}
+\newcommand{\secl}{A}
+\renewcommand{\theqn}{\secl\arabic{qn}}
+\newcommand{\q}[3]{\refstepcounter{qn}\label{#1}\qhead[cbgreen]{\theqn}{#2\hfill#3}}
+\newcommand{\newsection}[1]{\renewcommand{\secl}{#1}\setcounter{qn}{0}}
+
+% -- Marks, as on the assessment ----------------------------------------------
+\newcommand{\mk}[1]{\unskip\nobreak\hfill\nobreak\makebox[1.0cm][r]{[#1]}}
+\newcommand{\mkline}[1]{\par\nobreak\vspace{1pt}\noindent\hspace*{\fill}[#1]\par}
+% \ansline[width]{unit}: a blank on its own line, right-aligned, left of the
+% mark column. For a question too long to share its line with the blank.
+\newcommand{\ansline}[2][2.4cm]{\par\nobreak\vspace{2pt}\noindent\hspace*{\fill}%
+  \blank[#1]\,#2\hspace*{1.0cm}\par}
+
+% -- Notes and practice headings -----------------------------------------------
+% \knowhead opens a unit's notes; \nh{3.1}{Title} heads one lesson in them;
+% \practicehead opens the unit's questions.
+\makeatletter
+\newcommand{\knowhead}{\global\hw@aftersectionfalse
+  \par\vspace{2pt}\noindent{\large\bfseries\color{cborange}What you need to know}%
+  \hfill{\small\color{black!55}the notes from your notebook}%
+  \par\nobreak\vspace{2pt}{\color{cborange!50}\hrule height 0.8pt}\par\nobreak\vspace{2pt}}
+\makeatother
+\newcommand{\nh}[2]{\par\vspace{5pt}\noindent{\bfseries\color{cbgreen!70!black}#1\enspace
+  #2}\par\nobreak\vspace{1pt}}
+\newcommand{\practicehead}{\par\vspace{10pt}\noindent{\large\bfseries
+  \color{cbgreen!75!black}Practice}\par\nobreak\vspace{2pt}{\color{cbgreen!45}\hrule
+  height 0.8pt}\par\nobreak}
+\newlist{points}{itemize}{1}
+\setlist[points]{label={\color{cborange}\scriptsize$\blacktriangleright$},
+  leftmargin=1.0em, itemsep=1pt, topsep=0pt, partopsep=0pt, parsep=0pt}
+\setlength{\columnsep}{0.75cm}
+\setlength{\columnseprule}{0.4pt}
+\renewcommand{\columnseprulecolor}{\color{cborange!35}}
+
+% -- Small things ---------------------------------------------------------------
+\newcommand{\starter}[1]{{\color{black!60}#1}}
+\newcommand{\nbox}{\ \fbox{\rule{0pt}{1.05em}\rule{1.0em}{0pt}}\ }
+\newcommand{\wordbox}[1]{\par\vspace{3pt}\noindent\hfill\fbox{\parbox{0.94\linewidth}{%
+  \centering\vspace{2pt}#1\vspace{2pt}}}\hfill\null\par\vspace{4pt}}
+\newenvironment{gaps}{\par\linespread{1.55}\selectfont\noindent}{\par}
+
+% -- Drawings --------------------------------------------------------------------
+\tikzset{
+  qbox/.style={draw=cbteal, line width=0.9pt, rounded corners=4pt, fill=cbteal!5,
+    minimum width=4.3cm, minimum height=1.0cm, align=center, font=\small},
+  nbox/.style={draw=cbgreen, line width=0.9pt, rounded corners=4pt, fill=cbgreen!7,
+    minimum width=2.4cm, minimum height=0.8cm, align=center, font=\small\bfseries},
+  yn/.style={font=\footnotesize\bfseries, fill=white, inner sep=1pt},
+  br/.style={black!70, line width=0.8pt, -{Stealth[length=5pt]}},
+  ebox/.style={draw=black!60, line width=0.8pt, rounded corners=3pt,
+    minimum width=3.4cm, minimum height=0.9cm, align=center, font=\small},
+  arr/.style={black!70, line width=1pt, -{Stealth[length=6pt]}},
+  lead/.style={black!65, line width=0.7pt},
+  lbl/.style={circle, draw=cbgreen!70!black, fill=white, line width=1.1pt,
+    inner sep=1.5pt, minimum size=6.5mm, font=\bfseries},
+  atomD/.style={circle, draw=black!75, fill=black!55, line width=0.6pt,
+    minimum size=#1, inner sep=0pt},
+  atomD/.default=0.36cm,
+  atomL/.style={circle, draw=black!75, fill=white, line width=0.6pt,
+    minimum size=#1, inner sep=0pt},
+  atomL/.default=0.36cm,
+}
+
+% An empty branching key to fill in: three questions, four names.
+\newcommand{\emptykey}{%
+\begin{tikzpicture}[x=1cm, y=1cm,
+    kq/.style={qbox, minimum width=5.4cm, minimum height=1.4cm},
+    kn/.style={nbox, minimum width=3.2cm, minimum height=0.95cm}]
+  \node[kq] (q1) at (0,0) {};
+  \node[kq] (q2) at (-4.4,-2.2) {};
+  \node[kq] (q3) at (4.4,-2.2) {};
+  \node[kn] (n1) at (-6.3,-4.3) {};
+  \node[kn] (n2) at (-2.5,-4.3) {};
+  \node[kn] (n3) at (2.5,-4.3) {};
+  \node[kn] (n4) at (6.3,-4.3) {};
+  \draw[br] (q1.south) -- node[yn] {yes} (q2.north);
+  \draw[br] (q1.south) -- node[yn] {no} (q3.north);
+  \draw[br] (q2.south) -- node[yn] {yes} (n1.north);
+  \draw[br] (q2.south) -- node[yn] {no} (n2.north);
+  \draw[br] (q3.south) -- node[yn] {yes} (n3.north);
+  \draw[br] (q3.south) -- node[yn] {no} (n4.north);
+\end{tikzpicture}}
+
+\begin{document}
+
+% ===========================================================================
+% COVER
+% ===========================================================================
+\thispagestyle{fancy}
+
+\begin{tcolorbox}[enhanced, colback=cbgreen!8, colframe=cbgreen!8, arc=7pt,
+                  borderline west={6pt}{0pt}{cbgreen},
+                  left=18pt, right=14pt, top=9pt, bottom=9pt]
+  {\color{cbgreen!75!black}\bfseries YEAR 7\sep SCIENCE\sep QUARTER 2}\\[4pt]
+  {\color{cbgreen!70!black}\huge\bfseries Study Guide: Units 3, 4 and 5}\\[6pt]
+  {\raggedright\color{black!70}Forces and energy \sep Grouping and identifying organisms
+  \sep Properties of materials \mbox{(5.1--5.5)}\par}
+\end{tcolorbox}
+
+\vspace{2pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}X X@{}}
+  \textbf{Name:} \blank[5.6cm] & \textbf{Date given:} \blank[4.6cm] \\
+\end{tabularx}
+
+\begin{activity}[How to use this guide]
+  Each unit starts with \key{What you need to know}: the notes from your notebook. Read
+  them first, then do the practice. \\[2pt]
+  {\color{cbgreen}\bfseries Focus} the basics \sep
+  {\color{cbteal}\bfseries Practice} like the assessment \sep
+  {\color{cbred}\bfseries Challenge} the hardest --- do not skip \\[2pt]
+  The \textbf{marks} are in brackets, as on the assessment: \textbf{[2]} means write
+  \textbf{two} things. \key{Answer in full sentences.} \\[2pt]
+  {\small Unit 3 \sep page \pageref{u3} \qquad Unit 4 \sep page \pageref{u4} \qquad Unit
+  5 \sep page \pageref{u5} \qquad All three units \sep page \pageref{lmix}}
+\end{activity}
+
+% ===========================================================================
+% SECTION A -- UNIT 3: FORCES AND ENERGY
+% ===========================================================================
+\newsection{A}
+\hwsection[cbgreen]{Unit 3 --- Forces and Energy}\label{u3}
+
+\knowhead
+\begin{multicols}{2}
+\small\raggedright
+
+\nh{3.1}{Gravity, Weight and Mass}
+\begin{points}
+  \item \key{Gravity:} a force that pulls objects towards each other. It acts towards
+    the \textbf{centre} of the Earth. A large mass has strong gravity.
+  \item \key{Weight:} the force of gravity on an object, in \textbf{newtons (N)}.
+    \key{Mass:} the amount of matter in an object, in \textbf{kilograms (kg)}. Mass does
+    not change. Weight changes when gravity changes.
+  \item \textbf{weight (N) $=$ mass (kg) $\times$ 10} on Earth (10 N/kg). The Moon:
+    1.6 N/kg.
+  \item \key{Contact force:} the push from a surface that holds an object up. If nothing
+    moves, contact force $=$ weight.
+  \item \key{Accelerate:} to speed up. Gravity makes falling objects accelerate. Heavy
+    and light objects fall together, unless the air slows one down.
+  \item A \key{fair test} changes one thing only. Your \key{reaction time} is about
+    0.2 s.
+\end{points}
+
+\nh{3.2}{Formation of the Solar System}
+\begin{points}
+  \item \key{Nebula:} a cloud of dust and gas. Gravity pulls it together: more mass
+    $\rightarrow$ stronger gravity $\rightarrow$ it pulls in more.
+  \item It spins faster and flattens into a disc. The hot middle becomes the Sun. Dust
+    sticks together into planets.
+  \item The planets \key{orbit} the Sun in the same direction, in one \key{plane} (a flat
+    surface).
+  \item \key{Evidence:} facts from observations or experiments. \key{Hypothesis:} an idea
+    that can be tested. Evidence can \key{support} or \key{contradict} it.
+  \item \key{Model:} shows something hard to observe directly. \key{Limitation:}
+    something a model cannot do, gets wrong or leaves out.
+\end{points}
+
+\nh{3.3}{Movement in Space}
+\begin{points}
+  \item The Sun's \textbf{gravity} keeps the planets in orbit. It always pulls towards
+    the Sun.
+  \item The further a planet is from the Sun, the more \textbf{slowly} it moves: the
+    Sun's pull is weaker far away.
+  \item \key{Air resistance:} a force from the air that slows a moving object. It acts
+    in the opposite direction; the faster it moves, the bigger it is.
+  \item \key{Vacuum:} a space with no particles. Space is a vacuum: no air resistance,
+    only gravity.
+  \item \key{Prediction:} what you think will happen. \key{Observation:} what you see
+    and record. \key{Conclusion:} what you decide from the results.
+\end{points}
+
+\nh{3.4}{Tides}
+\begin{points}
+  \item \key{Tide:} the change in the depth of the sea during the day. \key{Tidal
+    range:} the difference in depth between high tide and low tide.
+  \item \key{Tidal force:} the pull of the Moon's gravity on the oceans. It makes 2
+    bulges; the Earth spins through them: \textbf{2 high tides a day}, about 50 minutes
+    later each day.
+  \item Tides are \textbf{biggest} when the Sun, the Moon and the Earth are in a line:
+    full moon and new moon.
+  \item \key{Earth tide:} the land going up and down. The tide is \textbf{coming in}:
+    the water level is going up.
+\end{points}
+
+\nh{3.5}{Energy}
+\begin{points}
+  \item \key{Energy:} must be changed or transferred to make anything happen. It is
+    measured in \key{joules (J)}.
+  \item Five \key{stores}: kinetic, chemical, thermal, elastic potential, gravitational
+    potential. Three \key{transfers}: electrical, sound, light (thermal is both).
+  \item Chemical and gravitational potential stores last a long time. Thermal and
+    kinetic stores do not.
+\end{points}
+
+\nh{3.6}{Changes in Energy}
+\begin{points}
+  \item When something happens, energy is changed or transferred. \key{Event:} happens
+    once. \key{Process:} keeps going, like burning.
+  \item \key{Energy-change diagram:} a box for each kind of energy, an arrow for each
+    change. Read the arrow as ``to''.
+  \item Thermal energy moves from \textbf{hotter} things to \textbf{colder} things.
+\end{points}
+
+\nh{3.7}{Where Does Energy Go?}
+\begin{points}
+  \item \key{Useful energy:} energy changed into the kind we want. \key{Wasted energy:}
+    kinds we do not want.
+  \item \key{Dissipated energy:} energy that spreads out where there is no use for it.
+    It can never be \key{recovered}. Some is dissipated every time energy changes.
+\end{points}
+
+\nh{Models}{Half-Life}
+\begin{points}
+  \item \key{Half-life:} the time it takes for half of something to disappear.
+    Caffeine: about 5 hours. Carbon-14: 5 700 years.
+  \item \key{Carbon dating:} finding the age of something once alive from the carbon-14
+    left. It works up to about 50 000 years.
+  \item The Earth is about 4.6 billion years old: different clocks give the same answer.
+\end{points}
+\end{multicols}
+
+\practicehead
+
+% -- Mass or weight -----------------------------------------------------------
+% (a) the 3.1 vote (slide 24) as six statements; (b) Which Way Is Down?
+\q{q:massweight}{Mass or weight?}{\focus}
+
+\noindent
+\begin{minipage}[t]{0.66\textwidth}
+\vspace{0pt}
+\noindent\textbf{(a)} Tick (\checkmark) \textbf{mass} or \textbf{weight}. \mk{3}
+
+\vspace{3pt}
+{\renewcommand{\arraystretch}{1.25}%
+\noindent\begin{tabular}{|P{7.3cm}|C{1.2cm}|C{1.35cm}|}
+  \hline
+  & \textbf{Mass} & \textbf{Weight} \\ \hline
+  It is measured in kilograms. & & \\ \hline
+  It is measured in newtons. & & \\ \hline
+  It is the force of gravity on an object. & & \\ \hline
+  It is the amount of matter in an object. & & \\ \hline
+  It is smaller on the Moon than on Earth. & & \\ \hline
+  It is the same on the Moon and on Earth. & & \\ \hline
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+\vspace{0pt}
+\noindent\textbf{(b)} Mr Bowen drops a ball at \textbf{A}, \textbf{B}, \textbf{C} and
+\textbf{D}. Draw an arrow to show which way each ball falls. \mk{2}
+
+\vspace{2pt}
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \fill[cbblue!22] (0,0) circle (1.0);
+  \draw[cbblue!70!black, line width=1pt] (0,0) circle (1.0);
+  \fill[cbgreen!40] (-0.45,0.45) .. controls (-0.1,0.8) and (0.35,0.6) .. (0.25,0.22)
+    .. controls (0.15,-0.08) and (-0.35,0.0) .. cycle;
+  \node[font=\small\bfseries] at (0,-0.25) {Earth};
+  \foreach \a/\l in {90/A, 0/B, 270/C, 180/D}{
+    \fill[cbred!75] (\a:1.5) circle (0.12);
+    \node[font=\bfseries] at (\a:1.9) {\l};}
+\end{tikzpicture}
+\end{minipage}
+
+% -- Weight = mass x 10 --------------------------------------------------------
+% New masses; the deck used 75 kg, 8500 N, 6 kg and 25 kg on Mars.
+\q{q:wm10}{Weight $=$ mass $\times$ 10}{\practice}
+
+\noindent\textbf{(a)} Fill in the table. On Earth, gravity is \textbf{10 N/kg}: 10
+newtons \textbf{per} (for every) kilogram. \mk{4}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.25}%
+\noindent\begin{tabularx}{\textwidth}{|L|C{3.6cm}|C{3.6cm}|}
+  \hline
+  & \textbf{Mass in kg} & \textbf{Weight in N} \\ \hline
+  a bag of rice & 5 & \\ \hline
+  Mr Bowen's motorbike & 110 & \\ \hline
+  a watermelon & & 30 \\ \hline
+  a baby elephant & & 1 200 \\ \hline
+\end{tabularx}}
+
+\vspace{6pt}
+\noindent\textbf{(b)} An astronaut has a mass of 70 kg. On the Moon, gravity is
+\textbf{1.6 N/kg}. \mk{2}
+
+\vspace{5pt}
+\noindent\hspace*{1.2em}\textbf{mass} on the Moon: \blank[2.2cm] kg \qquad
+\textbf{weight} on the Moon: \blank[2.2cm] N
+
+\vspace{7pt}
+\noindent\textbf{(c)} The bag of rice sits on a shelf. What is the \textbf{contact
+force} from the shelf? \hfill \blank[1.8cm] N \mk{1}
+
+% -- Falling -------------------------------------------------------------------
+% One Bang or Two?, Now Try Paper, and the lab's fair test.
+\q{q:falling}{Falling}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} Mr Bowen drops a heavy book and a light eraser at the same time,
+from the same height. Do you hear \textbf{one} bang or \textbf{two}? Why? \mk{2}
+\qlines{1}
+\noindent\textbf{(b)} Then he drops a \textbf{flat} sheet of paper and a paper
+\textbf{ball}, made from the same paper. Which one lands first? Why? \mk{2}
+\qlines{2}
+\noindent\textbf{(c)} He wants to know if heavy things fall faster. He drops a 1 kg ball
+from 2 m and a 5 kg ball from 1 m. Is this a \textbf{fair test}? Explain. \mk{2}
+\qlines{2}
+\end{minipage}
+
+% -- Support or contradict -------------------------------------------------------
+% Two Odd Ones Out (Venus, Uranus); (b) a model's strength and limitation.
+\q{q:support}{Support or contradict?}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} \textbf{The hypothesis:} \emph{the Sun and the planets formed
+from one spinning cloud.} Does each fact \textbf{support} it or \textbf{contradict} it?
+Tick (\checkmark). \mk{2}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.2}%
+\noindent\begin{tabularx}{\textwidth}{|L|C{2.3cm}|C{2.3cm}|}
+  \hline
+  \textbf{Fact} & \textbf{Supports} & \textbf{Contradicts} \\ \hline
+  All eight planets orbit the Sun in the same direction. & & \\ \hline
+  Venus spins the opposite way to most planets. & & \\ \hline
+  Uranus spins on its side. & & \\ \hline
+  Young stars have flat, spinning discs of dust round them. & & \\ \hline
+\end{tabularx}}
+\end{minipage}
+
+\vspace{6pt}
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(b)} Mr Bowen's model of the Solar System: a lamp for the Sun, and
+eight balls on strings round it, in order. Give \textbf{one} thing it gets right and
+\textbf{one} limitation. \mk{2}
+\qlines{2}
+\end{minipage}
+
+% -- Planet speeds --------------------------------------------------------------------
+% The class drew this bar graph (slide 10). (c) describes the pattern with
+% numbers: the skill the assessment asks of a table.
+\q{q:speeds}{Planet speeds}{\practice}
+
+\noindent
+\begin{minipage}[c]{0.56\textwidth}
+\begin{tikzpicture}[x=0.94cm, y=0.064cm]
+  \foreach \v in {0,10,...,50}{
+    \draw[black!12, line width=0.4pt] (0,\v) -- (8.9,\v);
+    \node[left, font=\scriptsize] at (0,\v) {\v};}
+  \foreach \v in {5,15,...,45}{\draw[black!7, line width=0.3pt] (0,\v) -- (8.9,\v);}
+  \draw[black!75, line width=0.8pt] (0,0) -- (9.0,0);
+  \draw[black!75, line width=0.8pt] (0,0) -- (0,53);
+  \node[rotate=90, font=\scriptsize] at (-0.75,25) {speed in km/s};
+  \foreach \n/\v [count=\i] in {Mercury/48, Venus/35, Earth/30, Mars/24, Jupiter/13,
+      Saturn/10, Uranus/7, Neptune/5}{
+    \fill[cbteal!55] ({\i*1.09-0.82},0) rectangle ({\i*1.09-0.28},\v);
+    \draw[cbteal!80!black, line width=0.5pt] ({\i*1.09-0.82},0) rectangle ({\i*1.09-0.28},\v);
+    \node[rotate=40, anchor=north east, font=\scriptsize, inner sep=1pt]
+      at ({\i*1.09-0.45},-1) {\n};}
+  \node[font=\scriptsize, anchor=west] at (0,-22) {$\leftarrow$ nearest the Sun};
+  \node[font=\scriptsize, anchor=east] at (9.0,-22) {furthest from the Sun $\rightarrow$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+\raggedright
+\noindent\textbf{(a)} Which planet moves the fastest? \mk{1} \\[3pt]
+\hspace*{\fill}\blank[3.4cm]
+
+\vspace{10pt}
+\noindent\textbf{(b)} How much faster is Venus than Earth? \mk{1} \\[3pt]
+\hspace*{\fill}\blank[2.4cm] km/s
+\end{minipage}
+
+\vspace{6pt}
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(c)} Describe the pattern in the graph. Use numbers from the graph.
+\mk{2}
+\qlines{2}
+\noindent\textbf{(d)} Why do the planets far from the Sun move more slowly? Use the word
+\textbf{gravity}. \mk{1}
+\qlines{1}
+\end{minipage}
+
+\vfill
+% -- Read the tide graph ----------------------------------------------------------------
+% Mr Bowen's harbour, one day: high 5 m at 4 a.m. and 4 p.m., low 1 m at
+% 10 a.m. and 10 p.m. The deck's harbour (6 m and 2 m at 6 and 12) moved.
+\q{q:tideGraph}{Read the tide graph}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent The graph shows the depth of the water in Mr Bowen's harbour for one day.
+
+\vspace{4pt}
+\centering
+\begin{tikzpicture}[x=0.62cm, y=0.7cm]
+  \foreach \t in {0,1,...,24}{\draw[black!10, line width=0.3pt] (\t,0) -- (\t,6);}
+  \foreach \d in {0,0.5,...,6}{\draw[black!10, line width=0.3pt] (0,\d) -- (24,\d);}
+  \foreach \d in {0,1,...,6}{\draw[black!22, line width=0.4pt] (0,\d) -- (24,\d);
+    \node[left, font=\scriptsize] at (0,\d) {\d};}
+  \draw[black!75, line width=0.8pt] (0,0) -- (24.4,0);
+  \draw[black!75, line width=0.8pt] (0,0) -- (0,6.3);
+  \foreach \t/\l in {0/midnight, 4/4 a.m., 8/8 a.m., 12/noon, 16/4 p.m., 20/8 p.m.,
+      24/midnight}{
+    \draw[black!75] (\t,0) -- (\t,-0.12);
+    \node[below, font=\scriptsize] at (\t,-0.12) {\l};}
+  \node[rotate=90, font=\scriptsize] at (-1.3,3) {depth in m};
+  \draw[cbblue, line width=1.6pt, domain=0:24, samples=97, smooth]
+    plot (\x, {3 + 2*cos(30*(\x-4))});
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{6pt}
+\noindent\textbf{(a)} What time is the \textbf{first} high tide? \hfill \blank[3.0cm]
+\mk{1}
+
+\vspace{6pt}
+\noindent\textbf{(b)} Work out the tidal range. \hfill \blank[2.4cm] m \mk{1}
+
+\vspace{6pt}
+\noindent\textbf{(c)} At 1 p.m., is the tide coming in or going out? \hfill
+\blank[3.6cm] \mk{1}
+
+\vspace{6pt}
+\noindent\textbf{(d)} \textbf{Tomorrow}, at about what time will the first high tide
+be? \hfill \blank[3.0cm] \mk{1}
+
+\vfill
+\clearpage
+% -- The biggest tides ---------------------------------------------------------------------
+% Line Them Up (slide 19) and the deepest-water sum (slide 8).
+\q{q:bigTides}{The biggest tides}{\challenge}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} The pictures show the Sun, the Earth and the Moon from above. Which
+\textbf{two} pictures show the days with the \textbf{biggest} tides? Why? \mk{2}
+
+\vspace{6pt}
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \foreach \px/\mx/\my/\l in {0/1.0/0/A, 4.3/0/0.85/B, 8.6/-0.95/0/C, 12.9/0/-0.85/D}{
+    \begin{scope}[shift={(\px,0)}]
+      \draw[black!25, rounded corners=3pt] (-1.95,-1.25) rectangle (1.95,1.25);
+      \fill[cborange!55] (-1.95,-0.75) arc (-90:90:0.75) -- cycle;
+      \node[font=\scriptsize\bfseries] at (-1.55,0) {Sun};
+      \fill[cbblue!45] (0.15,0) circle (0.3);
+      \draw[cbblue!80!black] (0.15,0) circle (0.3);
+      \fill[black!35] ({0.15+\mx},\my) circle (0.13);
+      \node[font=\bfseries] at (0,-1.55) {\l};
+    \end{scope}}
+  \node[font=\scriptsize] at (0.15,-0.55) {Earth};
+  \node[font=\scriptsize] at (1.15,-0.4) {Moon};
+\end{tikzpicture}
+
+\vspace{2pt}
+\raggedright
+\noindent Pictures \blank[1.2cm] and \blank[1.2cm] because
+\qlines{1}
+\end{minipage}
+
+\vspace{2pt}
+\noindent\textbf{(b)} A harbour's average depth is 4.0 m. Its tidal range is 3.0 m. What
+is the \textbf{deepest} the water gets? \mk{1}
+\ansline[2.0cm]{m}
+
+\vfill
+% -- Store or transfer -----------------------------------------------------------------------
+\q{q:stores}{Store or transfer?}{\focus}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent For each one, write \textbf{store} or \textbf{transfer}, and \textbf{which}
+one. The first is done for you. \mk{4}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.25}%
+\noindent\begin{tabularx}{\textwidth}{|L|C{3.0cm}|C{4.6cm}|}
+  \hline
+  & \textbf{Store or transfer?} & \textbf{Which one?} \\ \hline
+  a hot cup of tea & {\color{black!55}store} & {\color{black!55}thermal} \\ \hline
+  a stretched rubber band & & \\ \hline
+  a coconut high up in a tree & & \\ \hline
+  a vibrating guitar string & & \\ \hline
+  the current in a phone charger cable & & \\ \hline
+\end{tabularx}}
+\end{minipage}
+
+\vfill
+% -- Energy-change diagrams ---------------------------------------------------------------------
+% New things: not the deck's radio, bus, ball, power station or firework.
+\q{q:diagrams}{Draw the energy changes}{\practice}
+
+\noindent Write the energy in each box. The first one is done for you. \mk{4}
+
+\vspace{2pt}
+\newcommand{\erow}[3]{%
+  \par\noindent\begin{tikzpicture}[x=1cm, y=1cm]
+    \node[anchor=west, text width=6.0cm] at (0,0) {#1};
+    \node[ebox] (i) at (8.2,0) {#2};
+    \node[ebox] (o) at (13.4,0) {#3};
+    \draw[arr] (i) -- (o);
+  \end{tikzpicture}\par\vspace{2pt}}
+\erow{a torch}{\color{black!55}chemical}{\color{black!55}light}
+\erow{\textbf{(a)} an electric kettle}{}{}
+\erow{\textbf{(b)} a coconut falls from a tree}{}{}
+\erow{\textbf{(c)} a wind-up toy car runs}{}{}
+\par\noindent\begin{tikzpicture}[x=1cm, y=1cm]
+  \node[anchor=west, text width=6.0cm] at (0,0) {\textbf{(d)} a phone plays a film};
+  \node[ebox] (i) at (8.2,0) {};
+  \node[ebox] (o1) at (13.4,0.58) {};
+  \node[ebox] (o2) at (13.4,-0.58) {};
+  \draw[arr] (i.east) -- (o1.west);
+  \draw[arr] (i.east) -- (o2.west);
+\end{tikzpicture}\par
+
+\vfill
+\clearpage
+% -- Two lamps ----------------------------------------------------------------------------------------
+% The deck's lamps A and B (100 J and 30 J for 15 J of light), new numbers;
+% (c) is Dissipated (slide 16).
+\q{q:lamps}{Two lamps}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent Lamps \textbf{X} and \textbf{Y} give the \textbf{same light}.
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.25}%
+\noindent\begin{tabular}{|C{1.6cm}|C{3.4cm}|C{3.4cm}|C{4.4cm}|}
+  \hline
+  \textbf{Lamp} & \textbf{Energy in} & \textbf{Light out} & \textbf{Thermal out (wasted)} \\
+  \hline
+  X & 100 J & 10 J & \\ \hline
+  Y & 20 J & 10 J & \\ \hline
+\end{tabular}}
+\end{minipage}
+
+\vspace{6pt}
+\noindent\textbf{(a)} Fill in the last column. \mk{2}
+
+\vspace{6pt}
+\noindent\textbf{(b)} What percentage of each lamp's energy is useful? \hfill
+X: \blank[1.6cm] \% \quad Y: \blank[1.6cm] \% \mk{2}
+
+\vspace{6pt}
+\noindent\textbf{(c)} The heat from lamp X spreads out into the room. What is the
+scientists' word for this energy? Can it be got back? \mk{2}
+\qlines{1}
+
+% -- Half-lives ------------------------------------------------------------------------------------
+\q{q:halflife}{Half-lives}{\challenge}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} Fill in the table for carbon-14. \mk{2}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.3}%
+\noindent\begin{tabular}{|l|C{2.2cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|}
+  \hline
+  \textbf{Carbon-14 left} & 100\% & 50\% & 25\% & 12.5\% \\ \hline
+  \textbf{Years} & 0 & 5 700 & & \\ \hline
+\end{tabular}}
+\end{minipage}
+
+\vspace{6pt}
+\noindent\textbf{(b)} Charcoal from an old fire has \textbf{12.5\%} of its carbon-14
+left. How old is it? \mk{1}
+\ansline[2.6cm]{years}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(c)} Why can carbon dating not find the age of a dinosaur bone? \mk{1}
+\qlines{1}
+\end{minipage}
+
+% ===========================================================================
+% SECTION B -- UNIT 4: GROUPING AND IDENTIFYING ORGANISMS
+% ===========================================================================
+\newsection{B}
+\hwsection[cbgreen]{Unit 4 --- Grouping and Identifying Organisms}\label{u4}
+
+\knowhead
+\begin{multicols}{2}
+\small\raggedright
+
+\nh{4.1}{Characteristics of Living Organisms}
+\begin{points}
+  \item \key{Organism:} a living thing. It does all seven: \textbf{MRS GREN}.
+  \item \key{Movement:} changing position or shape. \key{Respiration:} breaking down
+    food inside cells to get energy. \key{Sensitivity:} noticing changes around it.
+    \key{Growth:} getting bigger. \key{Reproduction:} making more organisms of the same
+    kind. \key{Excretion:} getting rid of waste, such as carbon dioxide.
+    \key{Nutrition:} taking in or making food.
+  \item \textbf{Breathing} brings in oxygen. \textbf{Respiration} uses it, inside cells.
+  \item A non-living thing may do some of the seven, but not all.
+\end{points}
+
+\nh{4.2}{Viruses}
+\begin{points}
+  \item \key{Virus:} a very small particle, much smaller than a cell. It is not made of
+    cells. Only an \key{electron microscope} can see it.
+  \item A protein coat with \textbf{pegs} outside; \textbf{RNA} inside: instructions for
+    making more viruses.
+  \item \key{Replication:} a virus gets into a living cell and makes it build copies of
+    the virus. The cell dies.
+  \item \textbf{Not alive:} not made of cells; on its own it does none of the seven.
+    \textbf{Alive:} it has instructions (RNA); inside a cell, it replicates.
+\end{points}
+
+\nh{4.3}{What Is a Species?}
+\begin{points}
+  \item \key{Species:} a group of organisms that can reproduce together to produce
+    \textbf{fertile offspring}.
+  \item \key{Variation:} the differences between organisms of one species.
+    \key{Identical:} exactly the same.
+  \item \key{Offspring:} the young of an organism. \key{Fertile:} able to have
+    offspring. \key{Infertile:} not able to.
+  \item A liger (lion $+$ tiger) is infertile, like a mule: lions and tigers are two
+    species.
+\end{points}
+
+\nh{4.4}{Using Keys}
+\begin{points}
+  \item \key{Key:} a set of questions that helps you \textbf{identify} an organism (find
+    its name). \key{Dichotomous key:} every question has \textbf{two} answers.
+  \item A key can only identify the organisms that are \textbf{in} it.
+  \item A branching key is a diagram. In a numbered key, one question becomes two
+    sentences: \textbf{a} It has legs. \textbf{b} It does not have legs.
+\end{points}
+
+\nh{4.5}{Constructing Keys}
+\begin{points}
+  \item \key{A good key question:} everyone gives the same answer. Ask about what you
+    can count, measure or see.
+  \item A bad question made good: a word $+$ \textbf{-er than} $+$ a number. Is it
+    tall? $\rightarrow$ Is it taller than 1 metre?
+  \item To build a key, split the group into two, again and again, until each one has
+    its own name. A key for 11 people needs 10 questions.
+  \item \key{Feedback:} what a user tells you, so you can make your work better.
+\end{points}
+\end{multicols}
+
+\practicehead
+
+% -- Which of the seven? ------------------------------------------------------------------
+% The cat's carbon dioxide is excretion, not respiration.
+\q{q:seven}{Which of the seven?}{\focus}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent Which characteristic is each sentence about? \mk{3}
+
+\vspace{3pt}
+{\renewcommand{\arraystretch}{1.25}%
+\noindent\begin{tabularx}{\textwidth}{@{}L@{\ \ }l@{}}
+  \textbf{1} \ A frog catches a fly and eats it. & \blank[4.2cm] \\
+  \textbf{2} \ A mango tree makes seeds. & \blank[4.2cm] \\
+  \textbf{3} \ A cat breathes out carbon dioxide. & \blank[4.2cm] \\
+  \textbf{4} \ The cells in a fish break down food to get energy. & \blank[4.2cm] \\
+  \textbf{5} \ A dog hears a noise and turns its head. & \blank[4.2cm] \\
+  \textbf{6} \ A snail slides slowly across a leaf. & \blank[4.2cm] \\
+\end{tabularx}}
+\end{minipage}
+
+% -- Alive or not -------------------------------------------------------------------------
+\q{q:alive}{Alive or not?}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} Is each one a living organism? Write \textbf{yes} or \textbf{no},
+and \textbf{one} reason. \mk{4}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.25}%
+\noindent\begin{tabularx}{\textwidth}{|p{4.6cm}|C{1.6cm}|L|}
+  \hline
+  & \textbf{Alive?} & \textbf{One reason} \\ \hline
+  Mr Bowen's pet rock & & \\ \hline
+  a mango seed & & \\ \hline
+  a toy dog that walks and barks & & \\ \hline
+  a mushroom & & \\ \hline
+\end{tabularx}}
+\end{minipage}
+
+\vspace{6pt}
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(b)} Mr Bowen says, ``Respiration means breathing.'' Is he right?
+Explain. \mk{2}
+\qlines{1}
+\end{minipage}
+
+% -- Viruses --------------------------------------------------------------------------------
+% Follow the Flu Virus (slide 11) as a gap fill; (b) both sides (slide 17).
+\q{q:replication}{Viruses}{\practice}
+
+\noindent\textbf{(a)} Fill in the gaps: \textbf{pegs}, \textbf{inside}, \textbf{RNA},
+\textbf{copies}, \textbf{dies}. \mk{3}
+\begin{gaps}
+The virus's \blank[2.2cm] stick to a cell. The virus gets \blank[2.2cm] the cell. The
+cell copies the virus's \blank[2.0cm] and builds new \blank[2.2cm] of the virus. Then
+the cell \blank[2.0cm], and the new viruses get out.
+\end{gaps}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(b)} Mr Bowen says, ``A virus is alive.'' Give \textbf{one} reason that
+agrees with him and \textbf{one} that disagrees. \mk{2}
+\qlines{2}
+\end{minipage}
+
+% -- One species or two ---------------------------------------------------------------------
+% The Species Test (slide 15); a zorse instead of the deck's zonkey.
+\q{q:sameSpecies}{One species or two?}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} Are the two parents the \textbf{same} species, or
+\textbf{different} species? Tick (\checkmark). \mk{3}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.2}%
+\noindent\begin{tabularx}{\textwidth}{|L|C{1.9cm}|C{1.9cm}|}
+  \hline
+  & \textbf{Same} & \textbf{Different} \\ \hline
+  A black cat and a white cat have kittens. The kittens grow up and have kittens.
+    & & \\ \hline
+  A horse and a zebra have a baby, a \textbf{zorse}. A zorse is infertile. & & \\ \hline
+  A red goldfish and an orange goldfish have young. The young grow up and have young.
+    & & \\ \hline
+\end{tabularx}}
+\end{minipage}
+
+\vspace{6pt}
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(b)} Mr Bowen finds two plants that look very similar. How could a
+scientist find out if they are one species or two? \mk{2}
+\qlines{2}
+\end{minipage}
+
+% -- Use the key ----------------------------------------------------------------------------
+% Six garden animals, five questions. Not the book's page 139 animals, not
+% hw13's sea animals. (b) is the deck's spider-called-a-crab, the other way.
+\q{q:key}{Use the key}{\focus}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent{\color{cbblue}\textbf{Word help:}} \eng{exactly six} = six, not more and not
+less \quad \eng{a shell} = a hard cover
+
+\vspace{2pt}
+{\centering
+\begin{tikzpicture}[x=1cm, y=1cm,
+    kq/.style={qbox, minimum width=3.6cm, minimum height=1.0cm},
+    kn/.style={nbox, minimum width=2.0cm, minimum height=0.75cm}]
+  \node[kq] (q1) at (0,0) {Does it have legs?};
+  \node[kq] (q2) at (-4.2,-1.7) {Does it have\\exactly six legs?};
+  \node[kq] (q5) at (4.6,-1.7) {Does it have\\a shell?};
+  \node[kq, minimum width=2.9cm] (q3) at (-6.3,-3.5) {Does it have\\wings?};
+  \node[kq, minimum width=2.9cm] (q4) at (-2.1,-3.5) {Does it have\\eight legs?};
+  \node[kn] (sna) at (3.3,-3.5) {snail};
+  \node[kn] (ear) at (6.1,-3.5) {earthworm};
+  \node[kn] (but) at (-7.3,-5.25) {butterfly};
+  \node[kn] (ant) at (-5.2,-5.25) {ant};
+  \node[kn] (spi) at (-3.1,-5.25) {spider};
+  \node[kn] (cen) at (-0.9,-5.25) {centipede};
+  \draw[br] (q1.south) -- node[yn] {yes} (q2.north);
+  \draw[br] (q1.south) -- node[yn] {no} (q5.north);
+  \draw[br] (q2.south) -- node[yn] {yes} (q3.north);
+  \draw[br] (q2.south) -- node[yn] {no} (q4.north);
+  \draw[br] (q5.south) -- node[yn] {yes} (sna.north);
+  \draw[br] (q5.south) -- node[yn] {no} (ear.north);
+  \draw[br] (q3.south) -- node[yn] {yes} (but.north);
+  \draw[br] (q3.south) -- node[yn] {no} (ant.north);
+  \draw[br] (q4.south) -- node[yn] {yes} (spi.north);
+  \draw[br] (q4.south) -- node[yn] {no} (cen.north);
+\end{tikzpicture}\par}
+\end{minipage}
+
+\vspace{6pt}
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} Mr Bowen finds six animals in his garden. Use the key. Write each
+one's \textbf{name}. P is done for you. \mk{5}
+
+\vspace{3pt}
+{\renewcommand{\arraystretch}{1.2}%
+\noindent\begin{tabularx}{\textwidth}{|c|L|C{3.4cm}|}
+  \hline
+  & \textbf{What Mr Bowen sees} & \textbf{Name} \\ \hline
+  P & Eight legs. No wings. It makes a web. & {\color{black!55}spider} \\ \hline
+  Q & No legs. A long, soft body with rings. No shell. & \\ \hline
+  R & Six legs and four big, bright wings. & \\ \hline
+  S & No legs. It carries a hard shell on its back. & \\ \hline
+  T & Six legs. No wings. It lives in a big group. & \\ \hline
+  U & Many legs: more than 30. & \\ \hline
+\end{tabularx}}
+\end{minipage}
+
+\vspace{6pt}
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(b)} Mr Bowen finds a crab. It has ten legs. What name does this key
+give it? Why is the key wrong? \mk{2}
+\qlines{1}
+\end{minipage}
+
+% -- Rewrite the key -------------------------------------------------------------------------
+% One Question, Two Sentences (slide 15), for two of the key's questions.
+\q{q:rewrite}{Write it as a numbered key}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent In a numbered key, the key in question \ref{q:key} starts like this:
+
+\vspace{2pt}
+{\renewcommand{\arraystretch}{1.3}%
+\noindent\begin{tabular}{@{}l@{\ \ }P{15.6cm}@{}}
+  \textbf{1a} & {\color{black!55}It has legs. \dotfill\ go to 2} \\
+  \textbf{1b} & {\color{black!55}It does not have legs. \dotfill\ go to 5} \\
+\end{tabular}}
+
+\vspace{2pt}
+\noindent Write pairs \textbf{2} and \textbf{5}. End each sentence with ``go to'' a
+number, or with a name. \mk{4}
+
+\vspace{2pt}
+{\renewcommand{\arraystretch}{2.0}%
+\noindent\begin{tabular}{@{}l@{\ \ }P{15.6cm}@{}}
+  \textbf{2a} & {\color{rulegray}\hrulefill} \\
+  \textbf{2b} & {\color{rulegray}\hrulefill} \\
+  \textbf{5a} & {\color{rulegray}\hrulefill} \\
+  \textbf{5b} & {\color{rulegray}\hrulefill} \\
+\end{tabular}}
+\end{minipage}
+
+% -- Good questions ---------------------------------------------------------------------------
+% A Good Key Question and Make It a Good Question (slides 4-5); (c) is the
+% measuring the assessment asks about.
+\q{q:goodBad}{Good key questions}{\focus}
+
+\noindent\textbf{(a)} Write \textbf{G} (good) or \textbf{B} (bad) for a key. \mk{3}
+
+\vspace{3pt}
+{\renewcommand{\arraystretch}{1.35}%
+\noindent\begin{tabular}{@{}c@{\ \ }p{6.2cm}@{\hspace{0.8cm}}c@{\ \ }p{6.2cm}@{}}
+  \nbox & Is it pretty? & \nbox & Does it have more than four legs? \\
+  \nbox & Is it heavy? & \nbox & Is it longer than 30 cm? \\
+  \nbox & Does it have stripes? & \nbox & Is it fast? \\
+\end{tabular}}
+
+\vspace{4pt}
+\noindent\textbf{(b)} Make ``Is it small?'' a good question. \mk{1}
+\qlines{1}
+\noindent\textbf{(c)} To answer ``Is it longer than 30 cm?'', what should Mr Bowen
+measure the animal with? \hfill \blank[3.4cm] \mk{1}
+
+% ===========================================================================
+% SECTION C -- UNIT 5: PROPERTIES OF MATERIALS
+% ===========================================================================
+\newsection{C}
+\hwsection[cbgreen]{Unit 5 --- Properties of Materials}\label{u5}
+
+\knowhead
+\begin{multicols}{2}
+\small\raggedright
+
+\nh{5.1}{Metals and Non-metals}
+\begin{points}
+  \item \key{Malleable:} can be hammered into shape. \key{Ductile:} can be pulled out
+    into wires. \key{Shiny:} reflects light. \key{Sonorous:} rings like a bell when you
+    hit it.
+  \item \key{Conductor:} lets heat or electricity pass through it. \key{Insulator:} does
+    not.
+  \item \key{Brittle:} breaks easily when you hit it or drop it. \key{Shatter:} break
+    into many small pieces.
+  \item \textbf{Metals:} shiny, strong, malleable, ductile, sonorous, good conductors,
+    high melting points. Only iron, steel, nickel and cobalt are \key{magnetic}.
+  \item \textbf{Non-metals:} dull, brittle, insulators, low melting points. Many are
+    gases.
+\end{points}
+
+\nh{5.2}{Comparing Metals and Non-metals}
+\begin{points}
+  \item \key{Whereas} joins two facts that are different: Metals are shiny,
+    \textbf{whereas} non-metals are dull.
+  \item \key{Examine:} look closely and test. \key{Distinguish:} see the difference.
+    In a test circuit the clips need \key{good contact}.
+  \item \key{Mercury:} a metal that is a liquid. \key{Graphite:} a non-metal that
+    conducts electricity.
+  \item \key{Melting point:} where a solid melts. \key{Boiling point:} where a liquid
+    boils. Room temperature is about 25\,$^{\circ}$C.
+\end{points}
+
+\nh{5.3}{Metal Mixtures}
+\begin{points}
+  \item \key{Element:} only one kind of atom. \key{Compound:} different kinds of atom
+    \textbf{bonded} together.
+  \item \key{Alloy:} a mixture of a metal and other elements. The atoms are
+    \textbf{mixed}, not bonded. \key{Bronze:} copper and tin. \key{Steel:} iron and a
+    little carbon. \key{Brass:} copper and zinc.
+  \item In a pure metal the layers of atoms slide. In an alloy, atoms of a different size
+    \key{disrupt} the layers, so they cannot slide: the alloy is \textbf{harder}.
+  \item 24K gold is pure and soft. 18K gold is an alloy: harder.
+\end{points}
+
+\nh{5.4}{Separating Mixtures}
+\begin{points}
+  \item To separate a mixture, use a property that is \textbf{different}: magnetic, size,
+    dissolves or not, boiling point.
+  \item \key{Filter:} pour through filter paper. The liquid goes through; bits of solid
+    stay in the paper.
+  \item \key{Dissolve:} a solid breaks into tiny particles that spread through a liquid.
+  \item \key{Heating safely:} wear safety glasses. Heat gently. When it starts to
+    \textbf{spit}, stop heating.
+  \item \key{Condenser:} a tube cooled by cold water. Steam inside condenses back into
+    water.
+\end{points}
+
+\nh{5.5}{Acids and Alkalis}
+\begin{points}
+  \item \key{Acid:} tastes sour; weak acids are in many foods. \key{Alkali:} the
+    chemical opposite of an acid; in many cleaning products.
+  \item \key{Corrosive:} can destroy living tissue, like skin. Strong acids and alkalis
+    are corrosive.
+  \item \key{Dilute:} add water. \key{Harmful:} can hurt you. Dilute acids are harmful:
+    they can \key{irritate} your skin and eyes.
+  \item \key{Working safely:} stand up, wear safety glasses, put the bottle top upside
+    down, put it back on. Spilled some? Wash it with lots of water.
+  \item Hazard signs: \key{flammable} (catches fire easily), \key{oxidising} (gives off
+    lots of heat with other substances), \key{toxic} (can poison you),
+    \key{health hazard} (can irritate your skin and eyes), \key{corrosive}.
+\end{points}
+\end{multicols}
+
+\practicehead
+
+% -- Which property? -------------------------------------------------------------------------
+\q{q:property}{Which property?}{\focus}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent Write the property word for each sentence. \mk{3}
+
+\vspace{3pt}
+{\renewcommand{\arraystretch}{1.25}%
+\noindent\begin{tabularx}{\textwidth}{@{}L@{\ \ }l@{}}
+  \textbf{1} \ A gong rings when you hit it. & \blank[4.0cm] \\
+  \textbf{2} \ Copper is pulled out into thin wires. & \blank[4.0cm] \\
+  \textbf{3} \ A worker hammers hot iron into the shape of a knife. & \blank[4.0cm] \\
+  \textbf{4} \ A glass plate falls and breaks into many small pieces. & \blank[4.0cm] \\
+  \textbf{5} \ A wooden spoon in hot soup stays cool at the top. & \blank[4.0cm] \\
+  \textbf{6} \ A magnet picks up a steel nail. & \blank[4.0cm] \\
+\end{tabularx}}
+\end{minipage}
+
+% -- Mr Bowen's bad ideas ---------------------------------------------------------------------
+% Why This Material? the other way round.
+\q{q:badIdeas}{Mr Bowen's bad ideas}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent What goes wrong? Use a \textbf{property} word in each answer.
+
+\vspace{3pt}
+\noindent\textbf{(a)} He makes a frying pan out of glass. \mk{1}
+\qlines{1}
+\noindent\textbf{(b)} He makes the wires for his lamp out of sulfur. \mk{1}
+\qlines{1}
+\noindent\textbf{(c)} He makes the handle of his saucepan out of copper. \mk{1}
+\qlines{1}
+\end{minipage}
+
+% -- Solid, liquid or gas? -------------------------------------------------------------------
+% Solid, Liquid or Gas? (slide 19), with substances hw14 B4 did not use.
+\q{q:states}{Solid, liquid or gas at 25\,$^{\circ}$C?}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} The room is at 25\,$^{\circ}$C. Write \textbf{solid},
+\textbf{liquid} or \textbf{gas}. \mk{3}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.2}%
+\noindent\begin{tabularx}{\textwidth}{|l|C{3.2cm}|C{3.2cm}|L|}
+  \hline
+  & \textbf{Melting point in $^{\circ}$C} & \textbf{Boiling point in $^{\circ}$C} &
+    \textbf{At 25\,$^{\circ}$C it is a \ldots} \\ \hline
+  oxygen & $-218$ & $-183$ & \\ \hline
+  aluminium & 660 & 2 519 & \\ \hline
+  bromine & $-7$ & 59 & \\ \hline
+  sulfur & 115 & 445 & \\ \hline
+  mercury & $-39$ & 357 & \\ \hline
+\end{tabularx}}
+\end{minipage}
+
+\vspace{6pt}
+\noindent\textbf{(b)} Two of them are \textbf{metals}. Which two? \hfill
+\blank[2.6cm]\ \blank[2.6cm] \mk{1}
+
+\vspace{6pt}
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(c)} Join with \textbf{whereas}: Metals are good conductors. Most
+non-metals are insulators. \mk{1}
+\qlines{1}
+\end{minipage}
+
+\vfill
+% -- Element, compound or alloy? -------------------------------------------------------------------
+% 5.3's Element, Compound or Mixture? stepper and its Metal and Alloy drawing.
+% Box 4 (pairs of one kind of atom) is the trap: still an element.
+\q{q:particles}{Element, compound or alloy?}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} Each circle is an atom. Circles that touch in pairs are bonded.
+Write \textbf{element}, \textbf{compound} or \textbf{alloy} under each box. \mk{2}
+
+\vspace{6pt}
+{\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \foreach \i in {0,...,3}{
+    \draw[thick, black!70] (\i*3.6,0) rectangle (\i*3.6+2.5,2.4);
+    \node[font=\bfseries] at (\i*3.6+1.25,-0.35) {\pgfmathparse{int(\i+1)}\pgfmathresult};
+    \draw[black!60, line width=0.6pt] (\i*3.6+0.1,-1.15) -- (\i*3.6+2.4,-1.15);}
+  % 1: an element, one kind of atom in rows
+  \foreach \x in {0.4,0.82,1.24,1.66,2.08}{\foreach \y in {0.45,0.93,1.41,1.89}{
+    \node[atomL, minimum size=0.4cm] at (\x,\y) {};}}
+  % 2: a compound, two kinds bonded in pairs
+  \begin{scope}[shift={(3.6,0)}]
+    \foreach \x/\y/\a in {0.55/0.5/0, 1.75/0.6/30, 0.75/1.45/-40, 1.85/1.75/10, 0.6/2.0/0}{
+      \node[atomD] at ($(\x,\y)+(\a:0.17)$) {};
+      \node[atomL] at ($(\x,\y)+(\a+180:0.17)$) {};}
+  \end{scope}
+  % 3: an alloy, rows of one metal with bigger atoms mixed in, not bonded
+  \begin{scope}[shift={(7.2,0)}]
+    \foreach \x/\y in {0.4/0.45, 0.82/0.45, 1.24/0.45, 1.66/0.45, 2.08/0.45,
+        0.4/0.93, 1.24/0.93, 1.66/0.93, 2.08/0.93,
+        0.4/1.41, 0.82/1.41, 1.24/1.41, 2.08/1.41,
+        0.4/1.89, 0.82/1.89, 1.66/1.89, 2.08/1.89}{
+      \node[atomL, minimum size=0.4cm] at (\x,\y) {};}
+    \foreach \x/\y in {0.82/0.93, 1.66/1.41, 1.24/1.89}{
+      \node[atomD, minimum size=0.54cm] at (\x,\y) {};}
+  \end{scope}
+  % 4: an element made of pairs of one kind of atom
+  \begin{scope}[shift={(10.8,0)}]
+    \foreach \x/\y/\a in {0.5/0.5/0, 1.65/0.75/60, 0.7/1.5/-30, 1.8/1.85/0, 0.55/2.05/20}{
+      \node[atomD] at ($(\x,\y)+(\a:0.17)$) {};
+      \node[atomD] at ($(\x,\y)+(\a+180:0.17)$) {};}
+  \end{scope}
+\end{tikzpicture}\par}
+\end{minipage}
+
+\vspace{8pt}
+\noindent\textbf{(b)} Fill in the gaps: \textbf{slide}, \textbf{size}, \textbf{disrupt},
+\textbf{harder}. \mk{2}
+\begin{gaps}
+In pure copper, the layers of atoms can \blank[2.4cm] over each other. In bronze, the
+tin atoms are a different \blank[2.4cm]. They \blank[2.4cm] the layers, so the layers
+cannot slide. This makes bronze \blank[2.4cm] than copper.
+\end{gaps}
+
+\vspace{6pt}
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(c)} Why is an alloy a \textbf{mixture}, and not a compound? \mk{1}
+\qlines{1}
+\end{minipage}
+
+\vfill
+% -- Choose a way --------------------------------------------------------------------------
+% What's Different? (slide 3): a magnet, a sieve, filtering; and the condenser.
+\q{q:separate}{Choose a way}{\focus}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent How would you separate each mixture? Choose a \textbf{way} and say what is
+\textbf{different}. \mk{4}
+\wordbox{\textbf{Ways:} \ magnet \sep sieve \sep filter \sep condenser \\[2pt]
+  \textbf{What is different:} \ magnetic \sep size \sep dissolves or not \sep boiling
+  point}
+{\renewcommand{\arraystretch}{1.2}%
+\noindent\begin{tabularx}{\textwidth}{|L|C{3.0cm}|C{3.6cm}|}
+  \hline
+  \textbf{Mixture} & \textbf{Way} & \textbf{What is different} \\ \hline
+  iron nails and sawdust & & \\ \hline
+  small stones and sand & & \\ \hline
+  chalk powder in water & & \\ \hline
+  pure water from salty water & & \\ \hline
+\end{tabularx}}
+\end{minipage}
+
+\vfill
+\clearpage
+% -- Filtering and heating ------------------------------------------------------------------------------
+% The filtering drawing (slide 7), to label; (c) heating safely in the
+% evaporating basin (slide 11), which the assessment asks about.
+\q{q:filter}{Filter, then heat}{\practice}
+
+\noindent
+\begin{minipage}[c]{0.34\textwidth}
+\centering
+\begin{tikzpicture}[x=0.85cm, y=0.85cm]
+  \fill[cbblue!15] (-1.4,0) -- (1.4,0) -- (1.11,0.6) -- (-1.11,0.6) -- cycle;
+  \draw[black!70, line width=1.1pt, line join=round]
+    (-0.36,2.8) -- (-0.36,2.2) -- (-1.4,0) -- (1.4,0) -- (0.36,2.2) -- (0.36,2.8);
+  \fill[white] (-1.05,5.15) -- (0,3.6) -- (1.05,5.15) -- cycle;
+  \fill[brown!40] (-0.6,4.5) -- (0,3.6) -- (0.6,4.5) -- cycle;
+  \foreach \x/\y in {-0.15/3.85, 0.1/3.95, -0.05/4.1, 0.25/4.2, -0.3/4.2, 0.05/4.3}{
+    \fill[brown!75!black] (\x,\y) circle (0.045);}
+  \draw[black!45, line width=0.9pt, line join=round] (-1.05,5.15) -- (0,3.6) -- (1.05,5.15);
+  \draw[black!75, line width=1.2pt, line join=round] (-1.3,4.8) -- (-0.09,3.4) -- (-0.09,1.95);
+  \draw[black!75, line width=1.2pt, line join=round] (1.3,4.8) -- (0.09,3.4) -- (0.09,1.95);
+  \fill[cbblue!60] (0,1.6) circle (0.05);
+  \fill[cbblue!60] (0,1.2) circle (0.05);
+  \draw[lead] (-0.94,5.0) -- (-1.9,5.0);
+  \fill[black] (-0.94,5.0) circle (1.6pt);
+  \node[lbl] at (-2.25,5.0) {2};
+  \draw[lead] (0.09,2.75) -- (1.6,2.75);
+  \fill[black] (0.09,2.75) circle (1.6pt);
+  \node[lbl] at (1.95,2.75) {1};
+  \draw[lead] (0.97,0.9) -- (1.6,0.9);
+  \fill[black] (0.97,0.9) circle (1.6pt);
+  \node[lbl] at (1.95,0.9) {3};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.62\textwidth}
+\raggedright
+\noindent\textbf{(a)} Write the name of each numbered part. \mk{3}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.8}%
+\begin{tabular}{@{}l@{\ \ }l@{}}
+  1 & \blank[5.6cm] \\
+  2 & \blank[5.6cm] \\
+  3 & \blank[5.6cm] \\
+\end{tabular}}
+
+\vspace{6pt}
+\noindent\textbf{(b)} Mr Bowen filters muddy, salty water. The liquid in the flask is
+clear. Is it \textbf{pure} water? Explain. \mk{2}
+\end{minipage}
+\qlines{1}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(c)} He heats the clear liquid in an evaporating basin to get the salt.
+Give \textbf{two} ways to do this safely. \mk{2}
+\qlines{2}
+\end{minipage}
+
+\vfill
+% -- Acid or alkali --------------------------------------------------------------------------
+% Box A or Box B? (slide 3), with things q1sci C6 and the deck did not use.
+\q{q:acidAlkali}{Acid or alkali?}{\focus}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent Write each one in the correct column. \mk{3}
+
+\vspace{2pt}
+\begin{center}
+  vinegar \sep oven cleaner \sep lime juice \sep drain cleaner \sep a sour green mango
+  \sep an antacid tablet
+\end{center}
+
+\vspace{-2pt}
+\noindent
+\begin{tabularx}{\textwidth}{|X|X|}
+  \hline
+  \textbf{Acid} & \textbf{Alkali} \\ \hline
+  \rule{0pt}{4.6em} & \\ \hline
+\end{tabularx}
+\end{minipage}
+
+\vfill
+% -- Read the signs ------------------------------------------------------------------------------
+% The signs read the other way round from hw15 E2 (bottle -> sign) and from
+% the assessment (sign -> name): what each sign warns about. Flammable (R)
+% and oxidising (T) both have a flame: the slip to expect.
+\q{q:signs}{Read the signs}{\challenge}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent Mr Bowen has five bottles on his shelf. Which bottle \ldots \mk{5}
+
+\vspace{4pt}
+{\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \foreach \x/\l/\s in {0/P/toxic, 3.3/Q/health, 6.6/R/flammable, 9.9/S/corrosive,
+      13.2/T/oxidising}{
+    \fill[black!6, rounded corners=6pt] (\x-1.0,0) rectangle (\x+1.0,2.5);
+    \draw[black!55, line width=0.9pt, rounded corners=6pt] (\x-1.0,0) rectangle (\x+1.0,2.5);
+    \fill[black!6] (\x-0.36,2.5) rectangle (\x+0.36,2.82);
+    \draw[black!55, line width=0.9pt] (\x-0.36,2.5) -- (\x-0.36,2.82) (\x+0.36,2.5) -- (\x+0.36,2.82);
+    \fill[black!60, rounded corners=2pt] (\x-0.46,2.82) rectangle (\x+0.46,3.2);
+    \node at (\x,1.25) {\includegraphics[width=1.45cm]{images/ghs-\s.pdf}};
+    \node[font=\bfseries\large] at (\x,-0.4) {\l};}
+\end{tikzpicture}\par}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.4}%
+\noindent\begin{tabular}{@{}p{13.4cm}@{}l@{}}
+  \textbf{(a)} catches fire easily? & \blank[2.2cm] \\
+  \textbf{(b)} gives off lots of heat with other substances? & \blank[2.2cm] \\
+  \textbf{(c)} can destroy skin and cause burns? & \blank[2.2cm] \\
+  \textbf{(d)} can poison you? & \blank[2.2cm] \\
+  \textbf{(e)} can irritate your skin and eyes, but is not corrosive? & \blank[2.2cm] \\
+\end{tabular}}
+\end{minipage}
+
+\vfill
+% ===========================================================================
+% SECTION D -- ALL THREE UNITS
+% ===========================================================================
+\clearpage
+\newsection{D}
+\hwsection[cbgreen]{All Three Units, Mixed}\label{lmix}
+
+% -- Mr Bowen's week ----------------------------------------------------------------------------
+% The deadpan one, as q1sci D1. Nine mistakes from all three units; eight to
+% find, so a student who finds a different eight is not penalised.
+\q{q:week}{Mr Bowen's week}{\challenge}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent Mr Bowen wrote this. It is full of mistakes. Find \textbf{eight}: underline
+each one, then write the correct sentence. \mk{8}
+
+\vspace{5pt}
+\begin{tcolorbox}[enhanced, colback=black!3, colframe=black!35, boxrule=0.8pt,
+                  arc=4pt, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  \linespread{1.35}\selectfont\parskip=5pt
+  \textbf{Monday.} I put my cat on the scales. Her weight was 4 kg. On the Moon she
+  would weigh nothing, because there is no gravity on the Moon.
+
+  \textbf{Tuesday.} High tide was at 6 a.m. today, so the next high tide is at 6 a.m.
+  tomorrow.
+
+  \textbf{Wednesday.} My phone charger got warm. That heat is wasted, but it will go
+  back into the charger when it cools down.
+
+  \textbf{Thursday.} A virus is a very small cell. A lion and a tiger had a liger, so
+  lions and tigers are one species.
+
+  \textbf{Friday.} My pencil lead lit the lamp in my test circuit, so pencil lead is a
+  metal. My new bell is bronze, an alloy of iron and carbon. Then I spilled some acid,
+  so I wiped it off with a dry cloth.
+\end{tcolorbox}
+
+\begin{enumerate}[label=\arabic*., itemsep=24pt, topsep=16pt]
+  \item {\color{rulegray}\hrulefill}
+  \item {\color{rulegray}\hrulefill}
+  \item {\color{rulegray}\hrulefill}
+  \item {\color{rulegray}\hrulefill}
+  \item {\color{rulegray}\hrulefill}
+  \item {\color{rulegray}\hrulefill}
+  \item {\color{rulegray}\hrulefill}
+  \item {\color{rulegray}\hrulefill}
+\end{enumerate}
+\end{minipage}
+
+\vfill
+\clearpage
+% -- True or false --------------------------------------------------------------------------------
+\q{q:tf}{True or false?}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent Tick (\checkmark) \textbf{true} or \textbf{false}. \mk{6}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.15}%
+\noindent\begin{tabularx}{\textwidth}{|c|L|C{1.5cm}|C{1.5cm}|}
+  \hline
+  & & \textbf{True} & \textbf{False} \\ \hline
+  1 & Mass is measured in newtons. & & \\ \hline
+  2 & All the planets orbit the Sun in the same direction. & & \\ \hline
+  3 & There is air resistance in space. & & \\ \hline
+  4 & A falling ball speeds up as it falls. & & \\ \hline
+  5 & A prediction is what you decide from the results. & & \\ \hline
+  6 & Thermal energy moves from colder things to hotter things. & & \\ \hline
+  7 & Burning is a process: it keeps going. & & \\ \hline
+  8 & Respiration means breathing. & & \\ \hline
+  9 & A virus is not made of cells. & & \\ \hline
+  10 & Graphite is a non-metal that conducts electricity. & & \\ \hline
+  11 & Salt that has dissolved in water goes through filter paper. & & \\ \hline
+  12 & Dilute acids are harmful. & & \\ \hline
+\end{tabularx}}
+\end{minipage}
+
+\vfill
+% -- A key for four materials ---------------------------------------------------------------------
+% Units 4 and 5 together: build a key (4.5) from properties (5.1, 5.2).
+\q{q:matKey}{A key for four materials}{\challenge}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} Use the table to build a key for these four elements. Write a
+\textbf{question} in each blue box and a \textbf{name} in each green box. \mk{4}
+
+\vspace{4pt}
+{\centering\renewcommand{\arraystretch}{1.15}%
+\begin{tabular}{|l|C{2.4cm}|C{3.8cm}|C{3.0cm}|}
+  \hline
+  & \textbf{Shiny?} & \textbf{Conducts electricity?} & \textbf{At 25\,$^{\circ}$C} \\
+  \hline
+  copper & yes & yes & solid \\ \hline
+  sulfur & no & no & solid \\ \hline
+  mercury & yes & yes & liquid \\ \hline
+  oxygen & no & no & gas \\ \hline
+\end{tabular}\par}
+
+\vspace{8pt}
+{\centering\emptykey\par}
+\end{minipage}
+
+\vspace{8pt}
+\noindent\textbf{(b)} Why is ``Is it pretty?'' a bad question for this key? \mk{1}
+\qlines{2}
+\vfill
+
+% ===========================================================================
+% ANSWER KEY (teacher copy only)
+% ===========================================================================
+\ifkey
+\clearpage
+\hwsection[cbred]{Answer Key --- Teacher Copy}
+
+\linespread{1.0}\selectfont\sloppy
+\setlist[enumerate]{itemsep=1pt, topsep=2pt, leftmargin=*}
+
+% \ka{label}{title}{answers}: one entry. \kn{...}: what to watch for.
+\newcommand{\ka}[3]{\par\vspace{6pt}\noindent{\bfseries\color{cbred}\ref{#1}}\enspace
+  {\bfseries #2}\enspace\ #3\par}
+\newcommand{\kn}[1]{\par\vspace{1pt}\noindent{\small\color{black!65}#1}\par}
+\newcommand{\kl}[1]{\par\vspace{9pt}\noindent{\bfseries\color{cbgreen!75!black}#1}\par
+  \vspace{1pt}{\color{cbgreen!35}\hrule height 0.6pt}\par}
+
+\noindent{\small No item here is on the Quarter 2 Assessment: the guide practises the
+skills it tests with new things and new contexts. Marks: where a part has more rows than
+marks, give 1 mark for every 2 rows right (round down). Spelling does not lose a mark if
+the word is clear.}
+
+\kl{Unit 3 --- Forces and Energy}
+\ka{q:massweight}{Mass or weight?}{(a) kilograms: mass \sep newtons: weight \sep force of
+  gravity: weight \sep amount of matter: mass \sep smaller on the Moon: weight \sep same on
+  the Moon: mass \quad (b) all four arrows point to the \textbf{centre} of the Earth.}
+\kn{(b) All four 2, two or three 1. Arrows at B, C and D pointing down the page is the
+  ``down means down the page'' idea that the South Pole slide was for.}
+\ka{q:wm10}{Weight $=$ mass $\times$ 10}{(a) rice 50 N \sep motorbike 1 100 N \sep
+  watermelon 3 kg \sep baby elephant 120 kg \quad (b) mass 70 kg; weight $70 \times 1.6 =
+  112$ N \quad (c) 50 N.}
+\kn{(b) 700 N means 10 N/kg was used on the Moon; a Moon mass of 11.2 kg or 7 kg means
+  ``mass changes'' has not landed. (c) ``5 N'' or ``5 kg'': the mass was given and a force
+  asked for.}
+\ka{q:falling}{Falling}{(a) One bang: they land at the same time. \quad (b) The ball. The
+  air pushes up on the flat sheet and slows it down (more air resistance); it cannot slow
+  the ball much. \quad (c) No: he changed two things, the mass and the height. Drop both
+  from the same height.}
+\kn{(b) ``The ball is heavier'' is 0 for the reason: it is the same paper. (c) ``Not fair
+  because the 5 kg ball is heavier'' misses it: the mass is what he is testing.}
+\ka{q:support}{Support or contradict?}{(a) supports \sep contradicts \sep contradicts \sep
+  supports \quad (b) Right (any one): the Sun in the middle; eight planets, in order; the
+  Sun gives out light. Limitation (any one): not to scale; the balls do not orbit or spin;
+  the lamp is not as hot as the Sun; no moons.}
+\ka{q:speeds}{Planet speeds}{(a) Mercury \quad (b) $35 - 30 = 5$ km/s \quad (c) The
+  further a planet is from the Sun, the more slowly it moves: Mercury, the nearest, moves
+  at 48 km/s; Neptune, the furthest, at 5 km/s. \quad (d) The Sun's gravity (pull) is
+  weaker far from the Sun.}
+\kn{(c) 1 for the pattern, 1 for numbers from the graph that show it. This is the skill
+  the assessment asks of a table. (d) ``Because they are bigger'' is 0: Jupiter is big and
+  slow, Mars small and fast.}
+\ka{q:tideGraph}{Read the tide graph}{(a) 4 a.m. \quad (b) $5 - 1 = 4$ m \quad (c) coming
+  in \quad (d) about 4:50 a.m. (accept 4:45 to 5:00).}
+\kn{(b) 5 m means only the high tide was read. (c) between the low at 10 a.m. and the high
+  at 4 p.m. the water is going up. (d) is the 50 minutes; ``4 a.m.'' is the trap.}
+\ka{q:bigTides}{The biggest tides}{(a) A and C: the Sun, the Moon and the Earth are in a
+  line (full moon and new moon). \quad (b) $4.0 + 1.5 = 5.5$ m}
+\kn{(a) 1 for A and C, 1 for ``in a line''. (b) 7.0 m (adding the whole range) is the
+  deck's trap.}
+\ka{q:stores}{Store or transfer?}{rubber band: store, elastic potential \sep coconut:
+  store, gravitational potential \sep guitar string: transfer, sound \sep charger cable:
+  transfer, electrical.}
+\kn{One mark a row, both parts. Accept ``store, kinetic'' for the vibrating string.}
+\ka{q:diagrams}{Draw the energy changes}{(a) electrical $\rightarrow$ thermal \quad (b)
+  gravitational potential $\rightarrow$ kinetic \quad (c) elastic potential $\rightarrow$
+  kinetic \quad (d) chemical $\rightarrow$ light and sound.}
+\kn{(d) The deck: ``A phone battery is a chemical store, not an electrical one.'' Accept
+  electrical in the first box, but say so.}
+\ka{q:lamps}{Two lamps}{(a) X 90 J, Y 10 J \quad (b) X 10\%, Y 50\% \quad (c)
+  Dissipated. No: it can never be recovered.}
+\kn{(b) ``90\%'' for X is the wasted part, not the useful part.}
+\ka{q:halflife}{Half-lives}{(a) 11 400, 17 100 \quad (b) 17 100 years (3 half-lives) \quad
+  (c) It is far too old: 66 million years is over 11 000 half-lives, so no carbon-14 is
+  left (carbon dating works to about 50 000 years).}
+
+\kl{Unit 4 --- Grouping and Identifying Organisms}
+\ka{q:seven}{Which of the seven?}{1 nutrition \sep 2 reproduction \sep 3 excretion \sep 4
+  respiration \sep 5 sensitivity \sep 6 movement.}
+\kn{3 is the trap: breathing out carbon dioxide is excretion, not respiration.}
+\ka{q:alive}{Alive or not?}{(a) rock: no, it does none of the seven \sep mango seed: yes,
+  it can grow into a tree \sep toy dog: no, it moves and makes a sound but cannot grow,
+  reproduce or take in food \sep mushroom: yes, it grows and reproduces. \quad (b) No.
+  Breathing brings oxygen into the body. Respiration is breaking down food inside cells to
+  get energy; it uses that oxygen.}
+\kn{(a) One mark a row, answer and reason. ``The seed is not alive: it does not move'' is
+  the idea to correct.}
+\ka{q:replication}{Viruses}{(a) pegs, inside, RNA, copies, dies \quad (b) Agrees: it has
+  instructions (RNA) for making more viruses / inside a cell it replicates. Disagrees: it is
+  not made of cells / on its own it does none of the seven.}
+\kn{``It is very small'' is not a reason either way.}
+\ka{q:sameSpecies}{One species or two?}{(a) same \sep different \sep same \quad (b) See if
+  the two plants can reproduce together, then see if the new plants are fertile (can have
+  offspring of their own).}
+\kn{(b) 1 for reproduce together, 1 for fertile offspring. ``Look closely'' is 0: looking
+  similar is not enough.}
+\ka{q:key}{Use the key}{(a) Q earthworm \sep R butterfly \sep S snail \sep T ant \sep U
+  centipede \quad (b) centipede; a key can only identify the organisms that are in it, and
+  a crab is not in this one.}
+\ka{q:rewrite}{Write it as a numbered key}{2a It has exactly six legs. $\rightarrow$ go to
+  3 \sep 2b It does not have exactly six legs. $\rightarrow$ go to 4 \sep 5a It has a
+  shell. $\rightarrow$ snail \sep 5b It does not have a shell. $\rightarrow$ earthworm}
+\kn{One mark a line. A question with a question mark is not a statement (slide 15).}
+\ka{q:goodBad}{Good key questions}{(a) pretty B \sep more than four legs G \sep heavy B
+  \sep longer than 30 cm G \sep stripes G \sep fast B \quad (b) for example: Is it shorter
+  than 10 cm? \quad (c) a ruler (accept a tape measure or a metre rule).}
+\kn{(b) Any ``-er than'' with a number and a unit. (c) is the equipment question the
+  assessment asks.}
+
+\kl{Unit 5 --- Properties of Materials}
+\ka{q:property}{Which property?}{1 sonorous \sep 2 ductile \sep 3 malleable \sep 4 brittle
+  (accept shatters) \sep 5 insulator \sep 6 magnetic.}
+\ka{q:badIdeas}{Mr Bowen's bad ideas}{(a) Glass is brittle: it would shatter. \quad (b)
+  Sulfur is an insulator: no electricity would pass through (and it is brittle). \quad (c)
+  Copper is a good conductor of heat: the handle gets hot and burns him.}
+\ka{q:states}{Solid, liquid or gas?}{(a) oxygen gas \sep aluminium solid \sep bromine
+  liquid \sep sulfur solid \sep mercury liquid \quad (b) aluminium and mercury \quad (c)
+  Metals are good conductors, whereas most non-metals are insulators.}
+\kn{Below the melting point: solid; between: liquid; above the boiling point: gas.
+  ``Oxygen is a liquid'' is a negative-number slip: 25 is above $-183$.}
+\ka{q:particles}{Element, compound or alloy?}{(a) 1 element \sep 2 compound \sep 3 alloy
+  \sep 4 element \quad (b) slide, size, disrupt, harder \quad (c) Its atoms are mixed,
+  not bonded together.}
+\kn{(a) All four 2, three right 1. Box 4 is the trap: pairs of atoms, but one kind, so an
+  element (like oxygen). Box 3 with ``compound'' means the 5.3 point (mixed, not bonded)
+  has not landed.}
+\ka{q:separate}{Choose a way}{nails and sawdust: magnet, magnetic \sep stones and sand:
+  sieve, size \sep chalk in water: filter, dissolves or not \sep pure water from salty
+  water: condenser, boiling point.}
+\ka{q:filter}{Filter, then heat}{(a) 1 filter funnel \quad 2 filter paper \quad 3 conical
+  flask \quad (b) No: the salt dissolved. Its particles are tiny, so they went through the
+  filter paper with the water. \quad (c) Any two: wear safety glasses; heat gently; stop
+  heating when it starts to spit; hold the hot basin with tongs.}
+\kn{(c) ``Be careful'' is 0. (c) is the safety question the assessment asks.}
+\ka{q:acidAlkali}{Acid or alkali?}{Acid: vinegar, lime juice, a sour green mango \sep
+  Alkali: oven cleaner, drain cleaner, an antacid tablet.}
+\ka{q:signs}{Read the signs}{(a) R (flammable) \quad (b) T (oxidising) \quad (c) S
+  (corrosive) \quad (d) P (toxic) \quad (e) Q (health hazard).}
+\kn{(a) and (b) swapped is the slip to expect: both signs have a flame. On the oxidising
+  sign the flame sits on a circle.}
+
+\kl{All three units}
+\ka{q:week}{Mr Bowen's week}{Any eight of the nine:}
+\begin{enumerate}[label=\arabic*.]
+  \item Her \textbf{mass} was 4 kg (her weight is 40 N).
+  \item The Moon has gravity (1.6 N/kg): she would weigh 6.4 N.
+  \item The next high tide is about 12 hours later, around 6 p.m. today.
+  \item The heat is dissipated: it can never be recovered.
+  \item A virus is not a cell: it is not made of cells.
+  \item A liger is infertile, so lions and tigers are two species.
+  \item Pencil lead is graphite: a non-metal that conducts electricity.
+  \item Bronze is copper and tin (iron and carbon is steel).
+  \item Wash acid off with lots of water.
+\end{enumerate}
+\ka{q:tf}{True or false?}{1 F \sep 2 T \sep 3 F \sep 4 T \sep 5 F \sep 6 F \sep 7 T \sep 8
+  F \sep 9 T \sep 10 T \sep 11 T \sep 12 T.}
+\ka{q:matKey}{A key for four materials}{For example: Does it conduct electricity? Yes:
+  Is it a solid at 25\,$^{\circ}$C? (copper / mercury). No: Is it a solid at
+  25\,$^{\circ}$C? (sulfur / oxygen). ``Is it shiny?'' splits the same way as the first
+  question. \quad (b) People give different answers: you cannot count, measure or see it
+  the same way.}
+\kn{(a) 3 for three questions that split correctly, 1 for the names in the right boxes.}
+
+\fi
+
+\end{document}

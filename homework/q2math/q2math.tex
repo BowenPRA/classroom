@@ -1,0 +1,1612 @@
+% homework/q2math/q2math.tex
+% Year 7 - Quarter 2 Maths Study Guide: Units 4, 5, 6, 7 and 8.
+%
+% Goes out before the Maths Quarter 2 Assessment (50 marks, 60 minutes, no
+% calculator, Units 4-8). The assessment lives OUTSIDE this repo, in
+% Desktop\Y7Tests\Maths\Q2-Assessment, because this repo is public. This guide
+% practises the same SKILLS with NEW numbers and NEW contexts: none of its
+% questions and none of its things (no 0.4 x 600, no 65 and 155 at a point, no
+% 2.41 / 2.401, no car data, no sphere riddle, no 117 parallelogram, no
+% 6/11 / 3/5, no clothes survey, no "equal to 2/3 between 35 and 45", no cloth
+% roll, no 114 / 48 outside angle, no 14.56 / 14, no 4 2/3 + 2 3/4, no chord /
+% radius / tangent picture, no 103 / 77 / 50 parallels, no 1 3/5 + 4/7, no
+% sample of 20 -> 50, no lemonade, no 5/32 x 8/13, no 2.73 x 20 x 0.2 chain, no
+% M x 5/8 = 15/28). If you edit either, check the guide has not become its
+% answer sheet.
+%
+% The teacher asked (4 December 2026) for "a similar math study guide" to the
+% Science one (q2sci), whose brief was: "go thru every unit (and sub units) we
+% covered this quarter, give the topics in each unit/subunit. Give a set of
+% practice questions. be thorough, but make this student facing and in the
+% format of my homework". He then asked for it under 28 pages, then 16, and
+% said: "I don't care if we need clean page breaks per lesson." So lessons
+% run on, one after another.
+%
+% EACH LESSON: an orange box with the lesson's number and title on its tab,
+% holding the deck's copy-down panels (its "write" notes) in the deck's words,
+% from classroom/content/y7-math/ in PRA Learn; then questions. The plan's key
+% words are the box's argument but are not printed (they are orange in the box
+% already; 16 pages had no room for them twice). Unit 8 has no deck: its boxes
+% are written plainly from the Workbook's key words (Exercises 8.1-8.4), and its
+% questions are new items in the style of the Workbook, the Q2 assessment and
+% Cambridge's End-of-unit 8 test. Nothing is copied from any of them. 7.5 is in
+% (taught 3 December, after the assessment was written). Fraction -> decimal on
+% the bus stop (the 7.1 unit) is not.
+%
+% NO ANSWER KEY: the teacher said (4 December 2026) "i don't care about the
+% answers. just finish the study guide for my students". Student copy only.
+%
+% MARKS are in brackets on each part, as on the assessment (approved for the
+% Science guide). No totals.
+%
+% QUESTION NUMBERS are a counter per section (\q{label}{title}{level}).
+%
+% PAGES: 16 exactly, by measurement (see "Measuring" below). Every page's spare
+% space is shared out by \flushbottom and the stretch before each question.
+% Adding anything will push it to 17: measure first.
+%
+% House style is shared: see homework/hw-style.tex. Source is pure ASCII.
+%
+% Build:  pwsh .claude/skills/new-homework/scripts/build-hw.ps1 q2math -SkipTeacher
+
+\documentclass[12pt,a4paper]{article}
+
+% -- House style -------------------------------------------------------------
+\input{../hw-style.tex}
+\usetikzlibrary{calc,angles,quotes,decorations.markings}
+
+% -- Measuring (a layout aid, not part of the printed copy) ---------------------
+% pdflatex -jobname=measure "\def\MEASURE{}\input{q2math.tex}" puts everything on
+% one very tall page and writes each heading's height from the top to the log
+% (MEASURE lines), so page breaks can be planned from real heights.
+\ifdefined\MEASURE\geometry{paperheight=570cm, textheight=560cm}\fi
+\newcommand{\measure}[1]{\ifdefined\MEASURE\message{^^JMEASURE #1 \the\pagetotal}\fi}
+
+% -- Per-packet running head -------------------------------------------------
+\fancyhead[L]{\small\color{black!55}Year 7\sep Maths Q2 Study Guide}
+\fancyhead[R]{}
+\flushbottom
+
+% -- Writing lines that will not be split -------------------------------------
+\newcommand{\qlines}[1]{\par\needspace{\numexpr#1+1\relax\baselineskip}\wlines{#1}}
+
+% -- Columns -------------------------------------------------------------------
+% \leavevmode: a cell that starts with \color otherwise drops a line (hw15).
+\newcolumntype{L}{>{\raggedright\arraybackslash\leavevmode}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash\leavevmode}p{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash\leavevmode}p{#1}}
+
+% -- The three levels (as q1rev and q2sci) -------------------------------------
+\newcommand{\levtag}[2]{%
+  \tcbox[on line, colback=white, colframe=#1, boxrule=0.9pt, arc=3pt,
+         left=5pt, right=5pt, top=1.5pt, bottom=1.5pt]%
+        {\footnotesize\bfseries\color{#1}#2}}
+\newcommand{\focus}{\levtag{cbgreen}{FOCUS}}
+\newcommand{\practice}{\levtag{cbteal}{PRACTICE}}
+\newcommand{\challenge}{\levtag{cbred}{CHALLENGE}}
+
+% -- Numbered questions: A1, A2 ... per section --------------------------------
+\newcounter{qn}
+\newcommand{\secl}{A}
+\renewcommand{\theqn}{\secl\arabic{qn}}
+% The stretch before each question shares out a page's spare space (with
+% \flushbottom below) as extra room under the question before it.
+\newcommand{\q}[3]{\par\vspace{0pt plus 2cm}\measure{#1}\refstepcounter{qn}\label{#1}%
+  \qhead{\theqn}{#2\hfill#3}}
+\newcommand{\newsection}[1]{\renewcommand{\secl}{#1}\setcounter{qn}{0}}
+
+% -- Marks, as on the assessment ----------------------------------------------
+\newcommand{\mk}[1]{\unskip\nobreak\hfill\nobreak\makebox[1.0cm][r]{[#1]}}
+\newcommand{\mkline}[1]{\par\nobreak\vspace{1pt}\noindent\hspace*{\fill}[#1]\par}
+
+% -- A lesson -------------------------------------------------------------------
+% \lesson{4.5}{Making Calculations Easier}{l45} names the lesson; its orange box
+% (the learned environment, next) carries the number and title on its tab, so a
+% lesson costs no heading line of its own (16 pages: the teacher's limit).
+\makeatletter
+\newcommand{\curlesson}{}
+\newcommand{\lesson}[3]{%
+  \par\ifhw@aftersection\else\vspace{0pt plus 2cm}\fi\measure{lesson-#3}%
+  \global\hw@aftersectionfalse
+  \gdef\curlesson{{\large\bfseries #1}\hspace{0.6em}{\large\bfseries\color{black!85}#2}}%
+  \par\vspace{8pt}\phantomsection\label{#3}}
+\makeatother
+\providecommand{\phantomsection}{}
+
+% -- What you learned (orange: the lesson's copy-down panels) -----------------
+% Its argument is the plan's key words. They are not printed: every one is already
+% orange in the box, and the page limit had no room to say them twice.
+\newtcolorbox{learned}[1]{hwbox,
+  colback=cborange!6, colframe=cborange, coltitle=cborange!85!black,
+  colbacktitle=white, title={\curlesson}, fontupper=\small\linespread{1.0}\selectfont,
+  top=15pt, bottom=7pt}
+\newlist{points}{itemize}{1}
+\setlist[points]{label={\color{cborange}\scriptsize$\blacktriangleright$},
+  leftmargin=1.05em, itemsep=1pt, topsep=0pt, partopsep=0pt, parsep=0pt}
+
+% -- Small things ---------------------------------------------------------------
+\newcommand{\fr}[2]{\dfrac{#1}{#2}}
+\newcommand{\mx}[3]{#1\dfrac{#2}{#3}}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\nbox}{\ \fbox{\rule{0pt}{1.05em}\rule{1.0em}{0pt}}\ }
+\newcommand{\wbox}{\ \fbox{\rule[-0.5em]{0pt}{1.9em}\rule{1.3em}{0pt}}\ }
+\newcommand{\tall}{\rule[-0.75em]{0pt}{2.2em}}
+\newcommand{\ftall}{\rule[-1.0em]{0pt}{2.9em}}
+\newcommand{\di}[2]{\textbf{(#1)}\ \ #2}
+\newcommand{\done}[1]{{\color{black!55}#1}}
+% Word help on one line: \wh{\eng{change} = ...}
+\newcommand{\wh}[1]{\par\vspace{2pt}\noindent{\color{cbblue}\bfseries Word help:}\ #1\par
+  \vspace{3pt}}
+% A word box: the words to choose from, in a ruled frame.
+\newcommand{\wordbox}[1]{\par\vspace{3pt}\noindent\hfill\fbox{\parbox{0.94\linewidth}{%
+  \centering\vspace{2pt}#1\vspace{2pt}}}\hfill\null\par\vspace{4pt}}
+
+% -- Drawings --------------------------------------------------------------------
+\tikzset{
+  ang/.style={draw=cborange, line width=0.8pt, angle radius=0.45cm,
+    angle eccentricity=1.8, pic text options={font=\footnotesize}},
+  let/.style={draw=cbteal, line width=0.8pt, angle radius=0.38cm,
+    angle eccentricity=1.75, pic text options={font=\small\bfseries\itshape, text=cbteal}},
+  rt/.style={draw=black!70, line width=0.7pt, angle radius=0.25cm},
+  parl/.style={line width=1pt, postaction={decorate}, decoration={markings,
+    mark=at position 0.86 with {\arrow{Stealth[length=7pt, width=6pt]}}}},
+  lt/.style={font=\small\bfseries\itshape, text=cbteal},
+  lead/.style={black!65, line width=0.7pt},
+  lbl/.style={circle, draw=cbteal!70!black, fill=white, line width=1.1pt,
+    inner sep=1.5pt, minimum size=6.5mm, font=\bfseries},
+  shp/.style={draw=black!75, line width=0.9pt, fill=cbteal!12},
+  hid/.style={draw=black!60, line width=0.7pt, dashed},
+  sol/.style={draw=black!80, line width=0.9pt},
+}
+\newcommand{\nts}{\node[font=\scriptsize, color=black!60, align=left]}
+
+\begin{document}
+
+% ===========================================================================
+% COVER BLOCK (Section A starts on page 1)
+% ===========================================================================
+\thispagestyle{fancy}
+
+\begin{tcolorbox}[enhanced, colback=cbteal!7, colframe=cbteal!7, arc=7pt,
+                  borderline west={6pt}{0pt}{cbteal},
+                  left=18pt, right=14pt, top=10pt, bottom=10pt]
+  {\color{cbteal!80!black}\bfseries YEAR 7\sep MATHS\sep QUARTER 2}\\[5pt]
+  {\color{cbteal!80!black}\Huge\bfseries Study Guide: Units 4 to 8}\\[8pt]
+  {\color{black!70}4 Decimals\sep 5 Angles and constructions\sep 6 Collecting data\sep
+   7 Fractions\sep 8 Shapes and symmetry}
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}X X@{}}
+  \textbf{Name:} \blank[5.6cm] & \textbf{Date given:} \blank[4.6cm] \\
+\end{tabularx}
+
+\vspace{2pt}
+\begin{activity}[How to use this guide]
+  Each lesson starts with an \key{orange box}: what you wrote in your notebook. Read it
+  first. Then do the questions. \\[2pt]
+  {\color{cbgreen}\bfseries Focus} the basics \sep
+  {\color{cbteal}\bfseries Practice} like the assessment \sep
+  {\color{cbred}\bfseries Challenge} the hardest --- do not skip \\[2pt]
+  \textbf{[2]} means 2 marks. \key{No calculator. Show all your work.} For Unit 5 you
+  need a ruler, a protractor and a set square.
+\end{activity}
+
+% ===========================================================================
+% SECTION A -- UNIT 4: DECIMALS
+% ===========================================================================
+\newsection{A}
+\hwsection{Section A \textperiodcentered\ Unit 4 --- Decimals}
+
+% ---------------------------------------------------------------------------
+% 4.1-4.2 (deck U04_1_4, first half)
+% ---------------------------------------------------------------------------
+\lesson{4.1--4.2}{Comparing, Adding and Subtracting}{l41}
+
+\begin{learned}{compare \sep decimal part \sep in order of size \sep mental method \sep
+  written method \sep change}
+\begin{points}
+  \item Say $3.25$ as \textbf{three point two five}: each digit after the point on its own.
+  \item \key{Compare:} find which number is bigger. First look at the
+    \textbf{whole-number parts}. Then fill with zeros and compare the \textbf{decimal
+    parts}. \quad $3.30 > 3.25$
+  \item \textbf{Add and subtract:} line up the decimal points. Fill the gaps with zeros.
+    Work from the right, like whole numbers. The point goes \textbf{straight down}.
+    \quad $7.56 + 2.80 = 10.36$
+  \item \key{Mental method:} you work it out in your head. \key{Written method:} you
+    write it in columns.
+\end{points}
+\end{learned}
+
+% -- Compare and order -----------------------------------------------------------
+% New pairs. 12.5 / 12.499 and 0.305 / 0.35 are the "longer is bigger" trap.
+\q{q:compare}{Bigger or smaller?}{\focus}
+
+\noindent\textbf{(a)} Write $<$, $>$ or $=$ in each box. \mk{3}
+
+\vspace{6pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  $5.4$ \nbox $5.38$ & $0.7$ \nbox $0.70$ & $2.09$ \nbox $2.1$ \\[8pt]
+  $12.5$ \nbox $12.499$ & $0.305$ \nbox $0.35$ & $8.6$ \nbox $8.06$ \\
+\end{tabularx}
+
+\vspace{8pt}
+\noindent\textbf{(b)} Four swimmers race. The \textbf{fastest} time is the
+\textbf{smallest} number.
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.25}%
+\noindent\begin{tabular}{|l|c|c|c|c|}
+  \hline
+  \textbf{Lane} & 1 & 2 & 3 & 4 \\ \hline
+  \textbf{Time in seconds} & 28.35 & 28.5 & 27.98 & 28.09 \\ \hline
+\end{tabular}}
+
+\vspace{6pt}
+\noindent\hspace*{1.2em}Which lane comes \textbf{first}? \blank[1.2cm] \qquad Which lane
+comes \textbf{third}? \blank[1.2cm] \mk{2}
+
+% -- Line up the points --------------------------------------------------------
+\q{q:addsub}{Line up the points}{\focus}
+
+\noindent Use a written method. Show your columns.
+
+\vspace{4pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \di{a}{$6.47 + 3.8 = $ \blank[1.5cm]} & \di{b}{$15.3 - 7.68 = $ \blank[1.4cm]} &
+  \di{c}{$30 - 12.45 = $ \blank[1.4cm]} \\[1.45cm]
+\end{tabularx}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \di{d}{$0.6 + 2.75 + 9 = $ \blank[1.1cm]} & \di{e}{$8.04 - 3.9 = $ \blank[1.5cm]} &
+  \di{f}{$11.5 + 0.86 = $ \blank[1.4cm]} \\[1.4cm]
+\end{tabularx}
+\mkline{3}
+
+% -- In your head, and change ---------------------------------------------------
+\q{q:change}{In your head, and change}{\practice}
+
+\noindent\textbf{(a)} Use a mental method. \qquad $5.9 + 3.7 = $ \blank[1.6cm] \qquad
+$9.2 - 4.9 = $ \blank[1.6cm] \mk{2}
+
+\wh{\eng{change} = the money you get back when you pay too much.}
+
+\noindent\textbf{(b)} Mr Bowen buys a mango smoothie for 3.45 dollars and a sandwich for
+2.8 dollars. He pays with a 10-dollar note. How much \textbf{change} does he get? \mk{2}
+\par\vspace{1.2cm}
+\noindent\hspace*{\fill}\blank[2.4cm] dollars\hspace*{1.0cm}
+
+% ---------------------------------------------------------------------------
+% 4.3-4.4 (deck U04_1_4, second half)
+% ---------------------------------------------------------------------------
+\lesson{4.3--4.4}{Multiplying and Dividing Decimals}{l43}
+
+\begin{learned}{estimate \sep decimal places \sep short division \sep inverse calculation
+  \sep share equally}
+\begin{points}
+  \item \textbf{Multiply:} take the point out and multiply: $32 \times 7 = 224$. Put it
+    back, with the same number of decimal places: $3.2 \times 7 = 22.4$.
+    \key{Estimate} to check: $3 \times 7 = 21$.
+  \item \textbf{Divide:} use short division. The point goes \textbf{straight up}. If a
+    digit is too small to divide, write \textbf{0}. Check with the \key{inverse
+    calculation}: $8.24 \div 4 = 2.06$, because $2.06 \times 4 = 8.24$.
+  \item \key{Share equally:} give everyone the same amount, so divide.
+\end{points}
+\end{learned}
+
+% -- Point out, point back -------------------------------------------------------
+% (d) 2.75 x 4 = 11.00 = 11; (e) is by a 2-digit number (the Unit 4 Review).
+\q{q:mult}{Point out, point back}{\focus}
+
+\noindent Estimate first. Then work it out. (a) is done for you. \mk{3}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.3}%
+\noindent\begin{tabular}{|P{2.6cm}|C{2.1cm}|C{2.3cm}|P{2.6cm}|C{2.1cm}|C{2.3cm}|}
+  \hline
+  & \textbf{Estimate} & \textbf{Answer} & & \textbf{Estimate} & \textbf{Answer} \\ \hline
+  \tall(a) $4.3 \times 6$ & \done{$4 \times 6 = 24$} & \done{$25.8$} &
+  \tall(b) $0.8 \times 7$ & & \\ \hline
+  \tall(c) $9 \times 0.06$ & & & \tall(d) $2.75 \times 4$ & & \\ \hline
+  \tall(e) $5.4 \times 13$ & & & \tall(f) $0.25 \times 12$ & & \\ \hline
+\end{tabular}}
+
+% -- The point goes straight up ----------------------------------------------------
+% (d) needs the 0: 12.24 / 4 = 3.06. (e) needs zeros: 7.4 = 7.40.
+\q{q:div}{The point goes straight up}{\focus}
+
+\noindent Use short division. Write the 0 if a digit is too small.
+
+\vspace{4pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \di{a}{$8.46 \div 2 = $ \blank[1.5cm]} & \di{b}{$9.45 \div 5 = $ \blank[1.5cm]} &
+  \di{c}{$0.72 \div 6 = $ \blank[1.5cm]} \\[1.4cm]
+\end{tabularx}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \di{d}{$12.24 \div 4 = $ \blank[1.4cm]} & \di{e}{$7.4 \div 4 = $ \blank[1.6cm]} &
+  \di{f}{$15.03 \div 3 = $ \blank[1.4cm]} \\[1.3cm]
+\end{tabularx}
+\mkline{3}
+
+% -- Share equally -------------------------------------------------------------------
+\q{q:share}{Share equally}{\practice}
+
+\wh{\eng{Mr Bowen and four friends} = 5 people. \quad \eng{each} = for one person.}
+
+\noindent Mr Bowen and four friends take a taxi. It costs 13.75 dollars. They
+\textbf{share} the cost \textbf{equally}. How much does \textbf{each} person pay? \mk{2}
+\par\vspace{1.1cm}
+\noindent\hspace*{\fill}\blank[2.4cm] dollars\hspace*{1.0cm}
+
+% ---------------------------------------------------------------------------
+% 4.5 MAKING CALCULATIONS EASIER (deck U04_5)
+% ---------------------------------------------------------------------------
+\lesson{4.5}{Making Calculations Easier}{l45}
+
+\begin{learned}{equivalent fraction \sep half of \sep a quarter of \sep a tenth of \sep
+  lots of \sep partitioning}
+\begin{points}
+  \item \key{Equivalent fraction:} a fraction with the same value as the decimal.
+    $0.3 = \fr{3}{10}$ and $0.07 = \fr{7}{100}$
+  \item $\times\, 0.2$ means $\div\, 10$, then $\times\, 2$. \ $\times\, 0.03$ means
+    $\div\, 100$, then $\times\, 3$. Multiplying by a decimal less than 1 makes a number
+    \textbf{smaller}.
+  \item $\times\, 0.5$ = \textbf{half of} = $\div\, 2$ \sep $\times\, 0.25$ = \textbf{a
+    quarter of} = $\div\, 4$ \sep $\times\, 0.1$ = \textbf{a tenth of} = $\div\, 10$
+  \item $\times\, 9$: do $\times\, 10$, then take away one lot. \ $3.8 \times 9 = 38 - 3.8
+    = 34.2$. \ $\times\, 11$: do $\times\, 10$, then add one lot.
+  \item \key{Partitioning:} splitting a number into parts that are easy to work with.
+    $4.3 \times 6 = 4 \times 6 + 0.3 \times 6 = 24 + 1.8 = 25.8$
+\end{points}
+\end{learned}
+
+% -- Decimal to fraction ---------------------------------------------------------------
+\q{q:dec2frac}{Write it as a fraction}{\focus}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXXX@{}}
+  \di{a}{$0.7 = $ \wbox} & \di{b}{$0.09 = $ \wbox} & \di{c}{$0.5 = $ \wbox} &
+  \di{d}{$0.75 = $ \wbox} \\
+\end{tabularx}
+\mkline{2}
+
+% -- Quick ways -----------------------------------------------------------------------
+% (d) 64 x 0.25 = a quarter of 64; (g) partition 5 x 7 + 0.2 x 7.
+\q{q:quick}{Quick ways}{\practice}
+
+\noindent Work these out in your head. Write one line to show the quick way.
+
+\vspace{4pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXXX@{}}
+  \di{a}{$40 \times 0.3$} & \di{b}{$600 \times 0.05$} & \di{c}{$90 \times 0.5$} &
+  \di{d}{$64 \times 0.25$} \\[1.1cm]
+\end{tabularx}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXXX@{}}
+  \di{e}{$7.2 \times 9$} & \di{f}{$2.6 \times 11$} & \di{g}{$5.2 \times 7$} &
+  \di{h}{$30 \times 0.1$} \\[1.0cm]
+\end{tabularx}
+\mkline{4}
+
+% -- Make it easy -----------------------------------------------------------------------
+% (b) 30 x 0.1 = 3 and 15 x 0.2 = 3, so 3 x (4.7 - 1.7) = 9.
+\q{q:easy}{Make it easy}{\challenge}
+
+\noindent\textbf{(a)} $3.6 \times 25 \times 0.4$ \hfill
+{\color{black!60}Hint: do $25 \times 0.4$ first.} \hfill \blank[2.0cm] \mk{1}
+
+\vspace{0.9cm}
+\noindent\textbf{(b)} $4.7 \times 30 \times 0.1 \;-\; 1.7 \times 15 \times 0.2$ \hfill
+\blank[2.0cm] \mk{2}
+\par\vspace{1.1cm}
+
+% ---------------------------------------------------------------------------
+% UNIT 4 REVIEW (deck U04_review)
+% ---------------------------------------------------------------------------
+\lesson{4}{Review: Bigger Numbers, Real Problems}{l4r}
+
+\begin{learned}{estimate \sep times table \sep 2 decimal places \sep conjecture \sep
+  mean}
+\begin{points}
+  \item \textbf{Multiply by a 2-digit number:} take the point out and multiply: $47
+    \times 32 = 1504$. \key{Estimate} to put it back: $4.7 \times 32 \approx 5 \times 30
+    = 150$, so $150.4$.
+  \item \textbf{Divide by a 2-digit number:} write its \key{times table} first. Then use
+    short division. The point goes straight up.
+  \item Money is written to \textbf{2 decimal places}. $10 \div 3 = 3.333\ldots$, so each
+    friend gets \textbf{3.33} dollars. 4.5 dollars is written \textbf{4.50} dollars.
+  \item \key{Conjecture:} a guess that you can test.
+  \item \key{Mean:} add up all the values, then divide by how many there are.
+\end{points}
+\end{learned}
+
+% -- Bigger numbers ------------------------------------------------------------------------
+\q{q:big}{Estimate, then work it out}{\practice}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}XX@{}}
+  \di{a}{$3.4 \times 26$} \hfill Estimate: \blank[1.4cm]\hspace*{0.6cm} &
+  \di{b}{$6.5 \times 18$} \hfill Estimate: \blank[1.4cm] \\[1.7cm]
+  \hspace*{\fill}Answer: \blank[1.8cm]\hspace*{0.6cm} & \hspace*{\fill}Answer:
+  \blank[1.8cm] \\[10pt]
+\end{tabularx}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}XX@{}}
+  \di{c}{$75.6 \div 14$} \hfill {\color{black!60}Write the 14 times table.}\hspace*{0.6cm}
+  & \di{d}{$57.6 \div 16$} \\[1.7cm]
+  \hspace*{\fill}Answer: \blank[1.8cm]\hspace*{0.6cm} & \hspace*{\fill}Answer:
+  \blank[1.8cm] \\
+\end{tabularx}
+\mkline{4}
+
+% -- Money and the mean ----------------------------------------------------------------------
+\q{q:mean}{Money and the mean}{\practice}
+
+\noindent\textbf{(a)} Write as money, to 2 decimal places. \mk{2}
+\par\vspace{4pt}\noindent\hspace*{1.2em}6.5 dollars $=$ \blank[1.6cm] \qquad 3.247 dollars
+$=$ \blank[1.6cm] \qquad $11 \div 4$ dollars $=$ \blank[1.6cm]
+
+\vspace{10pt}
+\noindent\textbf{(b)} Mr Bowen times his walk to work on four days: 14.2, 15.1, 13.8 and
+14.5 minutes. Work out the \textbf{mean}. \mk{2}
+\par\vspace{1.0cm}
+\noindent\hspace*{\fill}\blank[2.4cm] minutes\hspace*{1.0cm}
+
+% -- Two steps ---------------------------------------------------------------------------------
+\q{q:steps}{Two steps}{\challenge}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent Mr Bowen has 5.4 kg of rice. He cooks 1.2 kg. He shares \textbf{the rest}
+(\eng{the rest} = what is left) equally between 6 bags. How much rice is in each bag? \mk{3}
+\par\vspace{1.3cm}
+\noindent\hspace*{\fill}\blank[2.4cm] kg\hspace*{1.0cm}
+\end{minipage}
+
+% ===========================================================================
+% SECTION B -- UNIT 5: ANGLES AND CONSTRUCTIONS
+% ===========================================================================
+\newsection{B}
+\hwsection{Section B \textperiodcentered\ Unit 5 --- Angles and Constructions}
+
+% ---------------------------------------------------------------------------
+% 5.1 A SUM OF 360 (deck U05_1)
+% ---------------------------------------------------------------------------
+\lesson{5.1}{A Sum of 360\textdegree}{l51}
+
+\begin{learned}{sum \sep straight line \sep around a point \sep quadrilateral \sep
+  parallelogram \sep work out}
+\begin{points}
+  \item Angles on a \key{straight line} add up to \textbf{180\textdegree}. Angles
+    \key{around a point} add up to \textbf{360\textdegree}.
+  \item \textbf{To find a missing angle:} 1 Add the angles you know. 2 Subtract the
+    total from 180\textdegree\ or 360\textdegree. \quad $90\dg + 150\dg = 240\dg$, so $c
+    = 360\dg - 240\dg = 120\dg$
+  \item \key{Sum:} the total when you add numbers together.
+  \item \key{Quadrilateral:} a flat shape with four straight sides. The angles in a
+    quadrilateral add up to \textbf{360\textdegree}.
+  \item In a \key{parallelogram}, opposite angles are \textbf{equal}.
+\end{points}
+\end{learned}
+
+% -- 180 or 360? ------------------------------------------------------------------------
+% (a) 52; (b) 360 - 95 - 110 = 155; (c) 360 - 85 - 100 - 70 = 105; (d) 135.
+\q{q:missing}{180\textdegree\ or 360\textdegree?}{\focus}
+
+\noindent Find each angle with a letter. Not to scale. \mk{4}
+
+\vspace{4pt}
+\noindent
+\begin{minipage}[b]{0.25\textwidth}\centering
+\begin{tikzpicture}[line width=0.9pt]
+  \coordinate (O) at (0,0); \coordinate (R) at (1.5,0); \coordinate (L) at (-1.5,0);
+  \coordinate (P) at (52:1.5);
+  \draw (L) -- (R); \draw (O) -- (P);
+  \pic[ang, "$128\dg$", angle eccentricity=2.0] {angle = P--O--L};
+  \pic[let, "$a$"] {angle = R--O--P};
+\end{tikzpicture}\\[4pt]
+\textbf{(a)} \ $a = $ \blank[1.2cm]
+\end{minipage}%
+\begin{minipage}[b]{0.25\textwidth}\centering
+\begin{tikzpicture}[line width=0.9pt]
+  \coordinate (O) at (0,0); \coordinate (A) at (0:1.3); \coordinate (B) at (95:1.3);
+  \coordinate (C) at (205:1.3);
+  \draw (O) -- (A); \draw (O) -- (B); \draw (O) -- (C);
+  \pic[ang, "$95\dg$", angle eccentricity=2.0] {angle = A--O--B};
+  \pic[ang, "$110\dg$", angle eccentricity=2.1] {angle = B--O--C};
+  \pic[let, "$b$"] {angle = C--O--A};
+\end{tikzpicture}\\[4pt]
+\textbf{(b)} \ $b = $ \blank[1.2cm]
+\end{minipage}%
+\begin{minipage}[b]{0.25\textwidth}\centering
+\begin{tikzpicture}[line width=0.9pt]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.1,0);
+  \coordinate (C) at ($(B)+(80:2.4)$); \coordinate (D) at ($(C)+(190:3.414)$);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \pic[ang, "$85\dg$", angle eccentricity=1.9] {angle = B--A--D};
+  \pic[ang, "$100\dg$", angle eccentricity=2.05] {angle = C--B--A};
+  \pic[ang, "$70\dg$", angle eccentricity=2.0] {angle = D--C--B};
+  \pic[let, "$d$"] {angle = A--D--C};
+\end{tikzpicture}\\[4pt]
+\textbf{(c)} \ $d = $ \blank[1.2cm]
+\end{minipage}%
+\begin{minipage}[b]{0.25\textwidth}\centering
+\begin{tikzpicture}[line width=0.9pt]
+  \coordinate (O) at (0,0); \coordinate (A) at (0:1.3); \coordinate (B) at (90:1.3);
+  \coordinate (C) at (225:1.3);
+  \draw (O) -- (A); \draw (O) -- (B); \draw (O) -- (C);
+  \pic[rt] {right angle = A--O--B};
+  \pic[ang, "$135\dg$", angle eccentricity=2.1] {angle = B--O--C};
+  \pic[let, "$e$"] {angle = C--O--A};
+\end{tikzpicture}\\[4pt]
+\textbf{(d)} \ $e = $ \blank[1.2cm]
+\end{minipage}
+
+% -- Parallelogram, straight, outside ---------------------------------------------------
+\q{q:quad}{Parallelograms and quadrilaterals}{\practice}
+
+\noindent
+\begin{minipage}[c]{0.40\textwidth}
+\centering
+\begin{tikzpicture}[line width=0.9pt]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.6,0);
+  \coordinate (C) at (4.6,1.5); \coordinate (D) at (1.0,1.5);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \pic[ang, "$72\dg$", angle radius=0.5cm, angle eccentricity=1.9] {angle = B--A--D};
+  \pic[let, "$p$"] {angle = C--B--A};
+  \pic[let, "$q$", angle radius=0.45cm] {angle = D--C--B};
+  \pic[let, "$r$"] {angle = A--D--C};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.58\textwidth}
+\noindent\textbf{(a)} This is a parallelogram. Find $p$, $q$ and $r$. \mk{2}
+
+\vspace{8pt}
+\noindent\hspace*{1.2em}$p = $ \blank[1.3cm] \quad $q = $ \blank[1.3cm] \quad $r = $
+\blank[1.3cm]
+\end{minipage}
+
+\vspace{10pt}
+\noindent\textbf{(b)} A quadrilateral has angles of 90\textdegree, 90\textdegree\ and
+125\textdegree. Find the fourth angle. Then find the angle \textbf{outside} that corner,
+all the way round the point. \mk{2}
+\par\vspace{0.9cm}
+\noindent\hspace*{\fill}inside: \blank[1.6cm] \qquad outside: \blank[1.6cm]\hspace*{1.0cm}
+
+% ---------------------------------------------------------------------------
+% 5.2 INTERSECTING LINES (deck U05_2)
+% ---------------------------------------------------------------------------
+\lesson{5.2}{Intersecting Lines}{l52}
+
+\begin{learned}{vertically opposite \sep parallel \sep perpendicular \sep corresponding \sep
+  alternate \sep because}
+\begin{points}
+  \item \key{Vertically opposite} angles are equal (an X). Angles next to each other on a
+    straight line make 180\textdegree.
+  \item \key{Parallel lines:} always the same distance apart. They never meet. Arrows show
+    them. \key{Perpendicular lines:} meet at a right angle (90\textdegree).
+  \item Where a line crosses two parallel lines, \key{corresponding angles} are equal (an
+    F), and \key{alternate angles} are equal (a Z).
+  \item \key{Give a reason:} write the angle fact after \textbf{because}. \quad
+    \emph{$b = 70\dg$ because they are alternate angles.}
+  \item No arrows? Then do \textbf{not} guess that the lines are parallel.
+\end{points}
+\end{learned}
+
+% -- Name the pair, then find them --------------------------------------------------------
+% The line crosses at 60 / 120 in the drawing; b = 62 is given ("not to scale").
+% Vertically opposite: a-c, b-d, e-g, f-h. Corresponding: a-e, b-f, c-g, d-h.
+% Alternate: d-f, c-e.
+\q{q:pairs}{X, F and Z}{\focus}
+
+\noindent
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \draw[parl] (-0.4,1.9) -- (5.0,1.9);
+  \draw[parl] (-0.4,0) -- (5.0,0);
+  \coordinate (Q) at (1.3,0); \coordinate (P) at (2.397,1.9);
+  \draw[line width=1pt] ($(Q)+(240:0.9)$) -- ($(P)+(60:0.9)$);
+  \foreach \v/\n/\l in {P/a/120, P/b/30, P/c/300, P/d/210, Q/e/120, Q/f/30, Q/g/300,
+      Q/h/210}{
+    \node[lt] at ($(\v)+(\l:0.42)$) {\n};}
+  \nts at (4.3,0.95) {not to\\scale};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\noindent The two lines with arrows are \textbf{parallel}. Write a letter. \mk{2}
+
+\vspace{6pt}
+{\renewcommand{\arraystretch}{1.5}%
+\noindent\begin{tabular}{@{}l@{\ \ }l@{}}
+  \textbf{(a)} & $b$ and \blank[0.9cm] are vertically opposite. \\
+  \textbf{(b)} & $c$ and \blank[0.9cm] are corresponding angles. \\
+  \textbf{(c)} & $d$ and \blank[0.9cm] are alternate angles. \\
+  \textbf{(d)} & $h$ and \blank[0.9cm] are corresponding angles. \\
+\end{tabular}}
+\end{minipage}
+
+\q{q:reasons}{Find the angles. Give a reason.}{\practice}
+
+\noindent In the same diagram, angle $b = 62\dg$. Find each angle. Give a reason for each.
+\mk{4}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.55}%
+\noindent\begin{tabularx}{\textwidth}{@{}l@{\ \ }p{1.9cm}@{}L@{}}
+  \textbf{(a)} & $d = $ \blank[1.1cm] & because \blank[9.6cm] \\
+  \textbf{(b)} & $a = $ \blank[1.1cm] & because \blank[9.6cm] \\
+  \textbf{(c)} & $f = $ \blank[1.1cm] & because \blank[9.6cm] \\
+  \textbf{(d)} & $e = $ \blank[1.1cm] & because \blank[9.6cm] \\
+\end{tabularx}}
+
+
+% ---------------------------------------------------------------------------
+% 5.3 DRAWING LINES AND QUADRILATERALS (deck U05_3)
+% ---------------------------------------------------------------------------
+\lesson{5.3}{Drawing Lines and Quadrilaterals}{l53}
+
+\begin{learned}{protractor \sep set square \sep acute \sep obtuse \sep diagonal \sep
+  perpendicular \sep parallel}
+\begin{points}
+  \item \textbf{To draw an angle:} the centre on the point, 0 on the line. Count up from
+    0, mark, then join. Lengths to the nearest \textbf{mm}, angles to the nearest
+    \textbf{degree}.
+  \item \key{Diagonal:} a line from one corner to the opposite corner.
+  \item The \key{perpendicular} from a point to a line meets the line at
+    \textbf{90\textdegree}. It is the \textbf{shortest} way.
+  \item To draw a \key{parallel} line, make the \textbf{same angle} with a line across.
+  \item \textbf{Check:} the angles of a quadrilateral add up to \textbf{360\textdegree}.
+\end{points}
+\end{learned}
+
+% -- Measure ----------------------------------------------------------------------------
+% Drawn exactly: 42, 118, 75 (the 75 opens to the left: the other scale).
+\q{q:measure}{Acute or obtuse? Then measure.}{\focus}
+
+\noindent
+\begin{minipage}[b]{0.31\textwidth}\centering
+\begin{tikzpicture}[line width=0.9pt]
+  \coordinate (V) at (0,0);
+  \draw (2.7,0) -- (V) -- (42:2.7);
+  \draw[cbteal, line width=0.8pt] (0.6,0) arc (0:42:0.6);
+  \node[lt] at (21:0.95) {p};
+\end{tikzpicture}\\[4pt]
+$p$ is \blank[1.5cm] \ $p = $ \blank[1.0cm]
+\end{minipage}\hfill
+\begin{minipage}[b]{0.33\textwidth}\centering
+\begin{tikzpicture}[line width=0.9pt]
+  \coordinate (V) at (0,0);
+  \draw (2.5,0) -- (V) -- (118:2.5);
+  \draw[cbteal, line width=0.8pt] (0.5,0) arc (0:118:0.5);
+  \node[lt] at (59:0.85) {q};
+\end{tikzpicture}\\[4pt]
+$q$ is \blank[1.5cm] \ $q = $ \blank[1.0cm]
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\textwidth}\centering
+\begin{tikzpicture}[line width=0.9pt]
+  \coordinate (V) at (0,0);
+  \draw (-2.7,0) -- (V) -- (105:2.6);
+  \draw[cbteal, line width=0.8pt] (105:0.6) arc (105:180:0.6);
+  \node[lt] at (142:0.95) {r};
+\end{tikzpicture}\\[4pt]
+$r$ is \blank[1.5cm] \ $r = $ \blank[1.0cm]
+\end{minipage}
+\mkline{3}
+
+% -- Draw ---------------------------------------------------------------------------------
+% (a) KL is 7 cm at -6 degrees; M is 2.5 cm from it, above the point N 3.2 cm
+% from K. (b) ST is 6 cm at 24 degrees; R is about 1.5 cm above it.
+\q{q:draw}{Draw it}{\practice}
+
+\noindent
+\begin{minipage}[t]{0.52\textwidth}
+\noindent\textbf{(a)} Draw the perpendicular from $M$ to the line $KL$. Mark the point
+where it meets $KL$ with $N$. Measure $MN$. \mk{2}
+
+\vspace{4pt}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \coordinate (K) at (0,0); \coordinate (L) at (6.962,-0.732);
+  \coordinate (M) at (3.443,2.152);
+  \draw[line width=0.9pt] (K) -- (L);
+  \fill (K) circle (1.4pt); \fill (L) circle (1.4pt); \fill (M) circle (1.8pt);
+  \node[left] at (K) {$K$}; \node[right] at (L) {$L$}; \node[above] at (M) {$M$};
+\end{tikzpicture}
+
+\vspace{2pt}
+\noindent$MN = $ \blank[1.4cm] cm
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+\noindent\textbf{(b)} Draw a line through $R$ that is \textbf{parallel} to $ST$. \mk{1}
+
+\vspace{4pt}
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \coordinate (S) at (0,0); \coordinate (T) at (5.481,2.440);
+  \coordinate (R) at (1.0,1.9);
+  \draw[line width=0.9pt] (S) -- (T);
+  \fill (S) circle (1.4pt); \fill (T) circle (1.4pt); \fill (R) circle (1.8pt);
+  \node[below right] at (S) {$S$}; \node[right] at (T) {$T$}; \node[above left] at (R) {$R$};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{8pt}
+\noindent\textbf{(c)} Mr Bowen draws a quadrilateral. He measures its angles:
+82\textdegree, 96\textdegree, 104\textdegree\ and 85\textdegree. Is his drawing accurate?
+How do you know? \mk{2}
+\qlines{1}
+
+% ===========================================================================
+% SECTION C -- UNIT 6: COLLECTING DATA
+% ===========================================================================
+\newsection{C}
+\hwsection{Section C \textperiodcentered\ Unit 6 --- Collecting Data}
+
+% ---------------------------------------------------------------------------
+% 6.1 CONDUCTING AN INVESTIGATION (deck U06_1)
+% ---------------------------------------------------------------------------
+\lesson{6.1}{Conducting an Investigation}{l61}
+
+\begin{learned}{categorical \sep discrete \sep continuous \sep critique \sep suggest \sep
+  prediction \sep evidence}
+\begin{points}
+  \item \key{Data:} facts we collect. \key{Categorical:} a word or a name.
+    \key{Discrete:} you \textbf{count} it: 1, 2, 3, nothing between. \key{Continuous:} you
+    \textbf{measure} it: any value.
+  \item A good \key{survey question} is clear and gives \textbf{choices}: one box for
+    every answer, and no answer in two boxes.
+  \item \key{Critique:} say what is wrong, and why. \key{Suggest:} say how to make it
+    better.
+  \item \key{Prediction:} what you think the data will show. Test it with data.
+  \item \key{Grouped frequency table:} continuous data in \textbf{equal groups}, like
+    16.0--16.9 cm.
+\end{points}
+\end{learned}
+
+% -- Word, count or measure ---------------------------------------------------------------
+\q{q:kinds}{Word, count or measure?}{\focus}
+
+\noindent Write \textbf{categorical}, \textbf{discrete} or \textbf{continuous}. \mk{4}
+
+\vspace{2pt}
+{\renewcommand{\arraystretch}{1.55}%
+\noindent\begin{tabularx}{\textwidth}{@{}l@{\ }L@{}l@{\ }L@{}}
+  \textbf{(a)} & the colour of your bag \blank[2.6cm] &
+  \textbf{(b)} & how many cousins you have \blank[2.6cm] \\
+  \textbf{(c)} & the time to run 100 m \blank[2.6cm] &
+  \textbf{(d)} & your favourite fruit \blank[2.6cm] \\
+  \textbf{(e)} & the mass of a watermelon \blank[2.6cm] &
+  \textbf{(f)} & the number of goals in a match \blank[1.6cm] \\
+  \textbf{(g)} & the number on a football shirt \blank[1.6cm] &
+  \textbf{(h)} & the temperature at noon \blank[2.6cm] \\
+\end{tabularx}}
+
+% -- Critique and suggest ------------------------------------------------------------------
+\q{q:survey}{Critique and suggest}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} ``How many hours a day do you use your phone? \tickbox\ 0--1
+\ \tickbox\ 1--2 \ \tickbox\ 2--3'' \ Critique the boxes. Suggest better ones. \mk{2}
+\qlines{2}
+\end{minipage}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(b)} Mr Bowen wants the \textbf{mean} score for a film. Which question
+should he ask, \textbf{A} or \textbf{B}? Why? \mk{2}
+
+\vspace{3pt}
+\noindent\hspace*{1.2em}\textbf{A} \ Score the film from 1 (bad) to 5 (great).
+\qquad \textbf{B} \ Was the film bad, OK or great?
+\qlines{1}
+\end{minipage}
+
+% -- Evidence ----------------------------------------------------------------------------------
+\q{q:evidence}{Is there evidence?}{\challenge}
+
+\noindent
+\begin{minipage}[c]{0.40\textwidth}
+{\renewcommand{\arraystretch}{1.25}%
+\begin{tabular}{|c|c|}
+  \hline
+  \textbf{Hours of sleep} & \textbf{Frequency} \\ \hline
+  6.0--6.9 & 3 \\ \hline
+  7.0--7.9 & 9 \\ \hline
+  8.0--8.9 & 11 \\ \hline
+  9.0--9.9 & 5 \\ \hline
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.58\textwidth}
+\noindent Mr Bowen predicts: ``Most students sleep 8 hours or more.''
+
+\vspace{6pt}
+\noindent\textbf{(a)} How many students answered? \hfill \blank[1.4cm] \mk{1}
+
+\vspace{6pt}
+\noindent\textbf{(b)} Is there evidence that most students sleep 8 hours or more? Give a
+reason with the numbers. \mk{2}
+\end{minipage}
+\qlines{1}
+
+\noindent\textbf{(c)} Why are the hours in groups? \mk{1}
+\qlines{1}
+
+% ---------------------------------------------------------------------------
+% 6.2 TAKING A SAMPLE (deck U06_2)
+% ---------------------------------------------------------------------------
+\lesson{6.2}{Taking a Sample}{l62}
+
+\begin{learned}{population \sep sample \sep sample size \sep fair / representative \sep at
+  random}
+\begin{points}
+  \item \key{Population:} everyone you want to know about. \key{Sample:} the ones you ask.
+    \key{Sample size:} how many you ask.
+  \item \key{Fair sample:} a sample that is like the whole population. (The Workbook says
+    \textbf{representative}.)
+  \item \key{At random:} everyone has the \textbf{same chance} to be chosen.
+  \item A \textbf{large} sample is better than a small one. Large enough to be steady.
+    Small enough to be quick.
+\end{points}
+\end{learned}
+
+\q{q:names}{Name them}{\focus}
+
+\noindent A factory makes 8000 light bulbs a day. A worker tests 40 of them. \mk{2}
+
+\vspace{6pt}
+\noindent\hspace*{1.2em}Population: \blank[4.4cm] \quad Sample: \blank[3.4cm] \quad
+Sample size: \blank[1.4cm]
+
+\q{q:goodway}{Is this a good way to choose a sample?}{\practice}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} Mr Bowen wants to know the favourite sport of all 300 students at
+PRA. He asks the 12 students in the basketball club. Give \textbf{two} reasons. \mk{2}
+\qlines{2}
+\end{minipage}
+
+\noindent\textbf{(b)} Then he puts all 300 names in a hat and takes out 50 names. Is this
+a good way? Why? \mk{1}
+\qlines{1}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(c)} Mr Bowen's friend says: ``Ask 100 students, not 50.'' Give one
+good thing and one bad thing about a sample of 100. \mk{2}
+\par\vspace{4pt}\noindent Good: \blank[14.5cm]
+\par\vspace{10pt}\noindent Bad: \blank[14.8cm]
+\end{minipage}
+
+% ===========================================================================
+% SECTION D -- UNIT 7: FRACTIONS
+% ===========================================================================
+\newsection{D}
+\hwsection{Section D \textperiodcentered\ Unit 7 --- Fractions}
+
+% ---------------------------------------------------------------------------
+% 7.1 FRACTIONS AND MIXED NUMBERS (deck U07_1a; ordering from the 7.1 unit)
+% ---------------------------------------------------------------------------
+\lesson{7.1}{Fractions and Mixed Numbers}{l71}
+
+\begin{learned}{numerator \sep denominator \sep equivalent \sep improper fraction \sep
+  mixed number \sep remainder}
+\begin{points}
+  \item \key{Numerator:} the top number. How many parts. \key{Denominator:} the bottom
+    number. How many \textbf{equal} parts make one whole. $\fr{3}{8}$ is \textbf{three
+    eighths}.
+  \item \key{Equivalent fractions:} fractions that show the same amount. Multiply or
+    divide the top and the bottom by the \textbf{same number}. Never add. \
+    $\fr{2}{3} = \fr{4}{6} = \fr{6}{9}$
+  \item \key{Improper fraction:} the numerator is bigger than the denominator.
+    \key{Mixed number:} a whole number and a fraction.
+  \item \textbf{Improper $\rightarrow$ mixed:} divide. $11 \div 4 = 2$ remainder $3$, so
+    $\fr{11}{4} = \mx{2}{3}{4}$. \ \textbf{Mixed $\rightarrow$ improper:} multiply, then
+    add. $2 \times 4 + 3 = 11$
+  \item \textbf{To compare:} change to a mixed number first. Or use a \key{common
+    denominator} (the same bottom number) and compare the tops.
+\end{points}
+\end{learned}
+
+\q{q:equiv}{Fill the box}{\focus}
+
+\noindent (a) to (d): write the missing number. (e) and (f): write $=$ (is equal to) or
+$\neq$ (is not equal to). \mk{3}
+
+\vspace{4pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \di{a}{$\fr{3}{5} = \fr{\nbox}{20}$} & \di{b}{$\fr{4}{7} = \fr{12}{\nbox}$} &
+  \di{c}{$\fr{18}{24} = \fr{3}{\nbox}$} \\[16pt]
+  \di{d}{$\fr{5}{6} = \fr{\nbox}{42}$} & \di{e}{$\fr{2}{9}$ \nbox $\fr{6}{27}$} &
+  \di{f}{$\fr{3}{4}$ \nbox $\fr{4}{5}$} \\
+\end{tabularx}
+
+\q{q:change71}{Change it}{\focus}
+
+\noindent (a) to (c): write as a \textbf{mixed number}. (d) to (f): write as an
+\textbf{improper fraction}. \mk{3}
+
+\vspace{4pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \di{a}{$\fr{17}{5} = $ \blank[1.4cm]} & \di{b}{$\fr{23}{6} = $ \blank[1.4cm]} &
+  \di{c}{$\fr{40}{9} = $ \blank[1.4cm]} \\[12pt]
+  \di{d}{$\mx{3}{1}{4} = $ \blank[1.4cm]} & \di{e}{$\mx{5}{2}{3} = $ \blank[1.4cm]} &
+  \di{f}{$\mx{2}{7}{10} = $ \blank[1.4cm]} \\
+\end{tabularx}
+
+\q{q:bigger71}{Which is bigger?}{\practice}
+
+\noindent Write $<$, $>$ or $=$. Change first, then compare. \mk{2}
+
+\vspace{6pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXXX@{}}
+  \di{a}{$\fr{19}{4}$ \nbox $\mx{4}{1}{2}$} & \di{b}{$\mx{3}{2}{5}$ \nbox $\fr{17}{5}$} &
+  \di{c}{$\fr{3}{4}$ \nbox $\fr{7}{10}$} & \di{d}{$\mx{2}{3}{8}$ \nbox $\fr{21}{8}$} \\
+\end{tabularx}
+\vspace{1.0cm}
+
+\q{q:puzzle71}{Think it through}{\challenge}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent Mr Bowen writes a fraction equal to $\fr{3}{4}$. Its numerator is more than 20
+and less than 30. Its denominator is less than 36. Write \textbf{all} the fractions he
+could have written. \mk{2}
+\par\vspace{1.0cm}
+\noindent\hspace*{\fill}\blank[6.0cm]\hspace*{1.0cm}
+\end{minipage}
+
+% ---------------------------------------------------------------------------
+% 7.2 ADDING FRACTIONS AND MIXED NUMBERS (decks U07_2a and U07_2)
+% ---------------------------------------------------------------------------
+\lesson{7.2}{Adding Fractions and Mixed Numbers}{l72}
+
+\begin{learned}{simplest form \sep HCF \sep common denominator \sep LCM \sep between 5 and 6
+  \sep altogether}
+\begin{points}
+  \item \key{Same denominator:} add the numerators. The denominator stays the same.
+    Never add the denominators.
+  \item \key{Simplest form:} divide the numerator and the denominator by their
+    \textbf{HCF}. \ $\fr{8}{12} = \fr{2}{3}$ (the HCF of 8 and 12 is 4)
+  \item \key{Different denominators:} 1 Find the \textbf{LCM} of the denominators. 2
+    Change both fractions to that denominator. 3 Add the numerators. \
+    $\fr{1}{4} + \fr{1}{6} = \fr{3}{12} + \fr{2}{12} = \fr{5}{12}$
+  \item \textbf{Adding mixed numbers:} 1 Add the whole numbers. 2 Add the fractions. 3
+    Put them together.
+  \item \textbf{More than one whole:} change the fraction to a mixed number. Then add it to
+    the wholes. \ $\mx{2}{4}{5} + \mx{3}{4}{5} = 5 + \mx{1}{3}{5} = \mx{6}{3}{5}$
+\end{points}
+\end{learned}
+
+\q{q:same}{Add, then finish}{\focus}
+
+\noindent Write each answer in its simplest form, or as a mixed number. \mk{2}
+
+\vspace{6pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXXX@{}}
+  \di{a}{$\fr{2}{7} + \fr{3}{7}$} & \di{b}{$\fr{5}{12} + \fr{1}{12}$} &
+  \di{c}{$\fr{4}{9} + \fr{8}{9}$} & \di{d}{$\fr{7}{10} + \fr{9}{10}$} \\[1.2cm]
+\end{tabularx}
+
+\q{q:diff}{Different denominators}{\practice}
+
+\noindent Find the LCM of the bottoms. Change the fractions. Then add. \mk{4}
+
+\vspace{6pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXXX@{}}
+  \di{a}{$\fr{1}{3} + \fr{2}{9}$} & \di{b}{$\fr{3}{4} + \fr{1}{6}$} &
+  \di{c}{$\fr{2}{5} + \fr{1}{2}$} & \di{d}{$\fr{5}{6} + \fr{3}{8}$} \\[1.55cm]
+\end{tabularx}
+
+\q{q:mixed}{Mixed numbers}{\practice}
+
+\noindent Estimate first: between which two whole numbers? Then add. Write each answer in
+its simplest form.
+
+\vspace{6pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XX@{}}
+  \di{a}{$\mx{2}{1}{5} + \mx{3}{2}{5}$} \hfill {\small between \blank[0.6cm] and
+  \blank[0.6cm]}\ \ [1]\hspace*{0.5cm} &
+  \di{b}{$\mx{1}{5}{8} + \mx{4}{7}{8}$} \hfill {\small between \blank[0.6cm] and
+  \blank[0.6cm]}\ \ [2] \\[1.5cm]
+\end{tabularx}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}XX@{}}
+  \di{c}{$\mx{3}{1}{2} + \mx{2}{2}{3}$} \hfill {\small between \blank[0.6cm] and
+  \blank[0.6cm]}\ \ [2]\hspace*{0.5cm} &
+  \di{d}{$\mx{2}{5}{6} + \mx{1}{3}{4}$} \hfill {\small between \blank[0.6cm] and
+  \blank[0.6cm]}\ \ [2] \\[1.5cm]
+\end{tabularx}
+
+\q{q:correct}{Is he correct?}{\challenge}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} Mr Bowen says: \ $\mx{3}{3}{4} + \mx{1}{1}{2} = \mx{4}{4}{6}$ \ Is
+he correct? Explain your answer. \mk{2}
+\qlines{2}
+\end{minipage}
+
+\wh{\eng{all the way round} = add every side. \quad \eng{enough} = as much as you need.}
+
+\noindent\textbf{(b)} Mr Bowen's garden is a triangle. Its sides are $\mx{2}{1}{2}$ m,
+$\mx{1}{3}{4}$ m and $\mx{2}{1}{4}$ m. He has 6 m of fence. Is that enough to go all the
+way round? Show how you know. \mk{2}
+\par\vspace{1.5cm}
+
+% ---------------------------------------------------------------------------
+% 7.3 MULTIPLYING FRACTIONS (deck U07_3)
+% ---------------------------------------------------------------------------
+\lesson{7.3}{Multiplying Fractions}{l73}
+
+\begin{learned}{of \sep product \sep cancel \sep cross-cancel \sep proper fraction \sep the
+  rest \sep area}
+\begin{points}
+  \item \key{Of} means $\times$. \ $\fr{1}{2}$ of $\fr{1}{8} = \fr{1}{2} \times \fr{1}{8}
+    = \fr{1}{16}$
+  \item \textbf{Multiplying fractions:} multiply the tops. Multiply the bottoms.
+  \item \key{Cancel:} divide the top and the bottom by the same number. Stop when you
+    cannot.\newline $\fr{3}{4} \times \fr{4}{5} = \fr{12}{20} = \fr{3}{5}$
+  \item \key{Cross-cancel:} divide a top and a bottom by the same number. Then multiply. A
+    number $\div$ itself $= 1$, not 0.
+  \item \key{Proper fraction:} the top is smaller than the bottom. $\times$ a proper
+    fraction: the answer gets \textbf{smaller}.
+\end{points}
+\end{learned}
+
+\q{q:times}{Multiply, then cancel}{\focus}
+
+\noindent Write each answer in its simplest form. \mk{3}
+
+\vspace{6pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \di{a}{$\fr{2}{3} \times \fr{1}{5}$} & \di{b}{$\fr{3}{4}$ of $\fr{1}{7}$} &
+  \di{c}{$\fr{4}{5} \times \fr{5}{8}$} \\[1.2cm]
+\end{tabularx}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \di{d}{$\fr{6}{7} \times \fr{7}{9}$} & \di{e}{$\fr{3}{10} \times \fr{5}{6}$} &
+  \di{f}{$\fr{2}{9} \times \fr{3}{4}$} \\[1.1cm]
+\end{tabularx}
+
+\q{q:cross}{Cross-cancel first}{\practice}
+
+\noindent Cancel a top and a bottom first. Then multiply. \mk{4}
+
+\vspace{6pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXXX@{}}
+  \di{a}{$\fr{5}{12} \times \fr{9}{10}$} & \di{b}{$\fr{7}{15} \times \fr{10}{21}$} &
+  \di{c}{$\fr{4}{9} \times \fr{27}{32}$} & \di{d}{$\fr{6}{25} \times \fr{5}{18}$} \\[1.4cm]
+\end{tabularx}
+
+\q{q:area}{Area and the rest}{\challenge}
+
+\noindent\textbf{(a)} A rug is $\fr{3}{4}$ m long and $\fr{2}{5}$ m wide. What is its
+\textbf{area}? Write it in its simplest form. \mk{2}
+\par\vspace{0.7cm}
+\noindent\hspace*{\fill}\blank[2.0cm] m\textsuperscript{2}\hspace*{1.0cm}
+
+\vspace{4pt}
+\wh{\eng{the rest} = what is left. \quad \eng{not eaten} = 1 whole minus what was eaten.}
+
+\noindent\textbf{(b)} Mr Bowen eats $\fr{1}{4}$ of a cake. His cat eats $\fr{2}{3}$ of
+\textbf{the rest}. What fraction of the cake does the cat eat? What fraction is
+\textbf{not} eaten? \mk{3}
+\par\vspace{1.2cm}
+\noindent\hspace*{\fill}cat: \blank[1.6cm] \qquad not eaten: \blank[1.6cm]\hspace*{1.0cm}
+
+% ---------------------------------------------------------------------------
+% 7.4 DIVIDING FRACTIONS (deck U07_4)
+% ---------------------------------------------------------------------------
+\lesson{7.4}{Dividing Fractions}{l74}
+
+\begin{learned}{reciprocal \sep upside down \sep keep, change, flip \sep proper fraction
+  \sep width}
+\begin{points}
+  \item $\div$ asks: \textbf{how many fit?} \ $\fr{3}{4} \div \fr{1}{8} = 6$: six cups of
+    $\fr{1}{8}$ litre fill $\fr{3}{4}$ litre.
+  \item \key{Reciprocal:} a fraction turned \textbf{upside down}. The reciprocal of
+    $\fr{1}{8}$ is $\fr{8}{1} = 8$.
+  \item \textbf{Dividing fractions:} turn the second fraction upside down. Then multiply.
+    \newline $\fr{2}{3} \div \fr{5}{6} = \fr{2}{3} \times \fr{6}{5} = \fr{12}{15} =
+    \fr{4}{5}$
+  \item $\div$ a \key{proper fraction}: the answer gets \textbf{bigger}. Top bigger than
+    the bottom? Write a \textbf{mixed number}.
+  \item width $=$ area $\div$ length
+\end{points}
+\end{learned}
+
+\q{q:recip}{Upside down}{\focus}
+
+\noindent Write the reciprocal of each number. \mk{2}
+
+\vspace{6pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXXX@{}}
+  \di{a}{$\fr{2}{5} \rightarrow$ \wbox} & \di{b}{$\fr{1}{9} \rightarrow$ \wbox} &
+  \di{c}{$7 \rightarrow$ \wbox} & \di{d}{$\fr{3}{8} \rightarrow$ \wbox} \\
+\end{tabularx}
+
+\q{q:kcf}{Keep, change, flip}{\practice}
+
+\noindent Write each answer in its simplest form, or as a mixed number. \mk{6}
+
+\vspace{6pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \di{a}{$\fr{1}{2} \div \fr{1}{6}$} & \di{b}{$\fr{3}{5} \div \fr{3}{4}$} &
+  \di{c}{$\fr{4}{9} \div \fr{2}{3}$} \\[1.3cm]
+\end{tabularx}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \di{d}{$\fr{5}{8} \div \fr{1}{4}$} & \di{e}{$\fr{7}{10} \div \fr{4}{5}$} &
+  \di{f}{$\fr{5}{6} \div \fr{5}{9}$} \\[1.2cm]
+\end{tabularx}
+
+\q{q:fit}{How many fit?}{\challenge}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(a)} A jug holds $\fr{3}{4}$ of a litre of juice. One glass holds
+$\fr{3}{16}$ of a litre. How many glasses can Mr Bowen fill? \hfill \blank[1.4cm] \mk{2}
+\par\vspace{0.8cm}
+\end{minipage}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(b)} A garden bed has an area of $\fr{9}{20}$ m\textsuperscript{2}. It
+is $\fr{3}{4}$ m long. How \textbf{wide} is it? \hfill \blank[1.4cm] m \mk{2}
+\par\vspace{0.8cm}
+\end{minipage}
+
+\noindent
+\begin{minipage}{\textwidth}
+\noindent\textbf{(c)} Find the missing fraction. \qquad \wbox $\times\ \fr{2}{3} =
+\fr{8}{15}$ \mk{2}
+\par\vspace{0.8cm}
+\end{minipage}
+
+% ---------------------------------------------------------------------------
+% 7.5 EASIER FRACTION CALCULATIONS (deck U07_5)
+% ---------------------------------------------------------------------------
+\lesson{7.5}{Easier Fraction Calculations}{l75}
+
+\begin{learned}{factor \sep product \sep split \sep one part first \sep equivalent
+  fraction}
+\begin{points}
+  \item \key{Factors:} $6 = 2 \times 3$, so 2 and 3 are factors of 6. $\times\,
+    \fr{1}{6}$ is $\div\, 2$, then $\div\, 3$.
+  \item \key{One part first:} find one part, then $\times$ the top number. Or take one
+    part away from the whole.
+  \item \textbf{Make the bottom 10:} use an equivalent fraction. $\fr{2}{5} = \fr{4}{10}$.
+    Or 100: $\fr{3}{20} = \fr{15}{100}$.
+\end{points}
+\end{learned}
+
+\q{q:easyfrac}{Choose the easy way}{\practice}
+
+\noindent Show your easy steps. \mk{3}
+
+\vspace{6pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \di{a}{$\fr{1}{6} \times 96$} & \di{b}{$\fr{1}{12} \times 240$} &
+  \di{c}{$\fr{5}{8} \times 64$} \\[0.8cm]
+\end{tabularx}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \di{d}{$\fr{9}{10} \times 70$} & \di{e}{$\fr{3}{5} \times 45$} &
+  \di{f}{$\fr{7}{20} \times 300$} \\[0.8cm]
+\end{tabularx}
+
+\noindent\textbf{(g)} A shop has 720 mangoes. It sells $\fr{5}{6}$ of them. How many are
+\textbf{not} sold? \hfill \blank[1.8cm] \mk{1}
+\par\vspace{0.5cm}
+
+% ===========================================================================
+% SECTION E -- UNIT 8: SHAPES AND SYMMETRY (no deck: the Workbook's 8.1-8.4)
+% ===========================================================================
+\newsection{E}
+\hwsection{Section E \textperiodcentered\ Unit 8 --- Shapes and Symmetry}
+
+% ---------------------------------------------------------------------------
+% 8.1 SYMMETRY OF 2D SHAPES
+% ---------------------------------------------------------------------------
+\lesson{8.1}{Symmetry of 2D Shapes}{l81}
+
+\begin{learned}{line of symmetry \sep mirror line \sep rotational symmetry \sep order \sep
+  full turn}
+\begin{points}
+  \item \key{Line of symmetry} (or \key{mirror line}): fold the shape on this line and
+    the two halves match exactly. A line of symmetry can be vertical, horizontal or
+    diagonal.
+  \item \key{Order of rotational symmetry:} how many times a shape fits on itself in one
+    \textbf{full turn}. A shape that fits only \textbf{once} has order 1. Tracing paper
+    helps.
+\end{points}
+\end{learned}
+
+% Answers: kite 1/1, hexagon 6/6, parallelogram 0/2, plus 4/4, rhombus 2/2,
+% three-blade 0/3.
+\q{q:sym}{Lines and turns}{\focus}
+
+\noindent Draw every line of symmetry. Then write the number of lines and the order of
+rotational symmetry. \mk{6}
+
+\vspace{6pt}
+\noindent
+\newcommand{\symcell}[2]{\begin{minipage}[b]{0.163\textwidth}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm]\path (-1.05,-1.05) rectangle (1.05,1.05);#2
+  \end{tikzpicture}\\[3pt]
+  {\small\textbf{(#1)}}\\[2pt]
+  {\small lines \blank[0.6cm]}\\[5pt]{\small order \blank[0.6cm]}\end{minipage}}%
+\symcell{a}{\draw[shp] (0,1.0) -- (0.62,0.35) -- (0,-1.0) -- (-0.62,0.35) -- cycle;}%
+\symcell{b}{\draw[shp] (0:0.95) -- (60:0.95) -- (120:0.95) -- (180:0.95) -- (240:0.95)
+  -- (300:0.95) -- cycle;}%
+\symcell{c}{\draw[shp] (-0.95,-0.5) -- (0.45,-0.5) -- (0.95,0.5) -- (-0.45,0.5) -- cycle;}%
+\symcell{d}{\draw[shp] (-0.28,0.95) -- (0.28,0.95) -- (0.28,0.28) -- (0.95,0.28) --
+  (0.95,-0.28) -- (0.28,-0.28) -- (0.28,-0.95) -- (-0.28,-0.95) -- (-0.28,-0.28) --
+  (-0.95,-0.28) -- (-0.95,0.28) -- (-0.28,0.28) -- cycle;}%
+\symcell{e}{\draw[shp] (0,1.0) -- (0.6,0) -- (0,-1.0) -- (-0.6,0) -- cycle;}%
+\symcell{f}{\foreach \r in {0,120,240}{
+  \draw[shp, rotate=\r] (0,0) -- (0.95,0) -- (0.75,0.5) -- cycle;}}%
+
+% -- Shade and count ---------------------------------------------------------------------
+% (a) mirror at x = 3: shade (5,3) (4,2) (4,1) (3,0); (3,2) is already there.
+% (b) the S pattern: 0 lines, order 2.
+\q{q:shade}{Shade, then count}{\practice}
+
+\noindent
+\begin{minipage}[t]{0.54\textwidth}
+\noindent\textbf{(a)} The dashed line is a line of symmetry. Shade squares to complete
+the pattern. Shade only the squares you need. \mk{2}
+
+\vspace{6pt}
+\centering
+\begin{tikzpicture}[scale=0.6]
+  \foreach \c/\r in {0/3, 1/2, 2/2, 1/1, 2/0, 3/2}{\fill[black!45] (\c,\r) rectangle ++(1,1);}
+  \draw[black!70, line width=0.6pt] (0,0) grid (6,4);
+  \draw[cbred, line width=1.2pt, dashed] (3,-0.5) -- (3,4.5);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\noindent\textbf{(b)} For this pattern, write the number of lines of symmetry and the
+order of rotational symmetry. \mk{2}
+
+\vspace{6pt}
+\centering
+\begin{tikzpicture}[scale=0.6]
+  \foreach \c/\r in {0/0, 1/0, 1/1, 2/2, 2/3, 3/3}{\fill[black!45] (\c,\r) rectangle ++(1,1);}
+  \draw[black!70, line width=0.6pt] (0,0) grid (4,4);
+\end{tikzpicture}
+
+\vspace{4pt}
+\raggedright
+lines \blank[1.0cm] \quad order \blank[1.0cm]
+\end{minipage}
+
+\q{q:quadsym}{Quadrilaterals}{\practice}
+
+\noindent Draw each shape on scrap paper if it helps. Fill in the table. \mk{3}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.3}%
+\noindent\begin{tabularx}{\textwidth}{|L|C{1.8cm}|C{1.85cm}|C{1.8cm}|C{2.7cm}|C{1.6cm}|}
+  \hline
+  & \textbf{square} & \textbf{rectangle} & \textbf{rhombus} & \textbf{parallelogram} &
+  \textbf{kite} \\ \hline
+  \tall Number of lines of symmetry & & & & & \\ \hline
+  \tall Order of rotational symmetry & & & & & \\ \hline
+\end{tabularx}}
+
+% ---------------------------------------------------------------------------
+% 8.2 CIRCLES AND POLYGONS
+% ---------------------------------------------------------------------------
+\lesson{8.2}{Circles and Polygons}{l82}
+
+\begin{learned}{centre \sep radius \sep diameter \sep circumference \sep chord \sep tangent
+  \sep polygon \sep regular}
+\begin{points}
+  \item \key{Centre:} the middle point. \key{Radius:} a line from the centre to the edge.
+    \key{Diameter:} a line across the circle, through the centre: 2 radii long.
+    \key{Circumference:} the edge of the circle, all the way round.
+  \item \key{Chord:} a straight line from one point on the circumference to another.
+    \key{Tangent:} a straight line that touches the circle at \textbf{one} point only. A
+    tangent and the radius meet at 90\textdegree.
+  \item \key{Polygon:} a flat shape with straight sides. Pentagon 5, hexagon 6, octagon 8,
+    decagon 10 sides.
+  \item \key{Regular} polygon: all its sides are the same length and all its angles are
+    the same size. A regular polygon with 5 sides has 5 lines of symmetry and order 5.
+\end{points}
+\end{learned}
+
+% A radius, B diameter, C chord, D tangent, E circumference, F centre.
+\q{q:circle}{Parts of a circle}{\focus}
+
+\noindent
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \fill[cbteal!8] (0,0) circle (1.5);
+  \draw[line width=1pt] (0,0) circle (1.5);
+  \draw[line width=1pt] (0,0) -- (35:1.5);
+  \draw[line width=1pt] (150:1.5) -- (330:1.5);
+  \draw[line width=1pt] (200:1.5) -- (285:1.5);
+  \draw[line width=1pt] ($(95:1.5)+(185:1.5)$) -- ($(95:1.5)+(5:1.5)$);
+  \fill (0,0) circle (2pt);
+  \draw[lead] (35:0.8) -- (2.55,1.35); \fill (35:0.8) circle (1.2pt);
+  \node[lbl] at (2.75,1.45) {A};
+  \draw[lead] (330:1.15) -- (2.55,-1.1); \fill (330:1.15) circle (1.2pt);
+  \node[lbl] at (2.75,-1.2) {B};
+  \draw[lead] (-0.511,-0.981) -- (-2.3,-1.75); \fill (-0.511,-0.981) circle (1.2pt);
+  \node[lbl] at (-2.5,-1.85) {C};
+  \draw[lead] (-1.25,1.36) -- (-2.3,1.95); \fill (-1.25,1.36) circle (1.2pt);
+  \node[lbl] at (-2.5,2.05) {D};
+  \draw[lead] (180:1.5) -- (-2.5,0.25); \fill (180:1.5) circle (1.2pt);
+  \node[lbl] at (-2.75,0.3) {E};
+  \draw[lead] (0,0) -- (0.6,-2.15);
+  \node[lbl] at (0.65,-2.4) {F};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\noindent Write the name of each part. \mk{3}
+\wordbox{centre \quad radius \quad diameter \quad chord \quad tangent \quad circumference}
+{\renewcommand{\arraystretch}{1.5}%
+\noindent\begin{tabular}{@{}l@{\ }l@{\qquad}l@{\ }l@{}}
+  A & \blank[2.4cm] & B & \blank[2.4cm] \\
+  C & \blank[2.4cm] & D & \blank[2.4cm] \\
+  E & \blank[2.4cm] & F & \blank[2.4cm] \\
+\end{tabular}}
+\end{minipage}
+
+
+\q{q:poly}{Regular polygons}{\practice}
+
+\noindent\textbf{(a)} Fill in the gaps. \mk{2}
+\par\vspace{2pt}\noindent\hspace*{1.2em}A regular hexagon has \blank[1.0cm] sides the same
+length, \blank[1.0cm] angles the same size, \blank[1.0cm] lines of symmetry and rotational
+symmetry of order \blank[1.0cm].
+
+\vspace{8pt}
+\noindent\textbf{(b)} A regular octagon has sides of 4.5 cm. What is its perimeter?
+\hfill \blank[1.8cm] cm \mk{1}
+\par\vspace{0.7cm}
+
+% ---------------------------------------------------------------------------
+% 8.3 CONGRUENT SHAPES
+% ---------------------------------------------------------------------------
+\lesson{8.3}{Congruent Shapes}{l83}
+
+\begin{learned}{congruent \sep corresponding \sep turn \sep flip}
+\begin{points}
+  \item \key{Congruent:} exactly the same shape and the same size. A shape can be turned
+    or flipped and still be congruent.
+  \item In congruent shapes, \key{corresponding} sides are equal and corresponding angles
+    are equal. Corresponding means in the same place. If triangle $ABC$ is congruent to
+    triangle $DEF$, then $A$ goes with $D$, $B$ with $E$ and $C$ with $F$.
+  \item The angles in a triangle add up to 180\textdegree.
+\end{points}
+\end{learned}
+
+% Congruent to A (legs 2 and 3): B, C and F. D is 2 by 4; E is 3 by 3.
+\q{q:cong}{Which are congruent?}{\focus}
+
+\noindent Which triangles are congruent to triangle \textbf{A}? Tracing paper helps.
+\hfill \blank[3.0cm] \mk{2}
+
+\vspace{6pt}
+\noindent
+\begin{tikzpicture}[scale=0.5]
+  \draw[black!12, line width=0.4pt] (0,0) grid (32,5);
+  \begin{scope}[shift={(1,1)}]\draw[shp] (0,0) -- (2,0) -- (0,3) -- cycle;
+    \node[font=\bfseries] at (1,-0.6) {A};\end{scope}
+  \begin{scope}[shift={(5,1)}]\draw[shp] (0,0) -- (3,0) -- (0,2) -- cycle;
+    \node[font=\bfseries] at (1.5,-0.6) {B};\end{scope}
+  \begin{scope}[shift={(10,1)}]\draw[shp] (0,0) -- (2,0) -- (2,3) -- cycle;
+    \node[font=\bfseries] at (1,-0.6) {C};\end{scope}
+  \begin{scope}[shift={(14,0)}]\draw[shp] (0,4) -- (2,4) -- (0,0) -- cycle;
+    \node[font=\bfseries] at (2.6,0.5) {D};\end{scope}
+  \begin{scope}[shift={(19,1)}]\draw[shp] (0,0) -- (3,0) -- (0,3) -- cycle;
+    \node[font=\bfseries] at (1.5,-0.6) {E};\end{scope}
+  \begin{scope}[shift={(25,1)}]\draw[shp] (0,3) -- (2,3) -- (2,0) -- cycle;
+    \node[font=\bfseries] at (1,-0.6) {F};\end{scope}
+\end{tikzpicture}
+
+% PQR: PQ = 9, QR = 8, P = 50, Q = 70, so R = 60. XYZ is PQR flipped.
+\q{q:congtri}{Corresponding sides and angles}{\practice}
+
+\noindent
+\begin{minipage}[c]{0.54\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \coordinate (P) at (0,0); \coordinate (Q) at (3.15,0); \coordinate (R) at (2.197,2.618);
+  \draw[shp] (P) -- (Q) -- (R) -- cycle;
+  \node[below left] at (P) {$P$}; \node[below right] at (Q) {$Q$};
+  \node[above] at (R) {$R$};
+  \pic[ang, "$50\dg$", angle radius=0.5cm, angle eccentricity=1.75] {angle = Q--P--R};
+  \pic[ang, "$70\dg$", angle radius=0.4cm, angle eccentricity=2.0] {angle = R--Q--P};
+  \node[below, font=\small] at (1.575,0) {9 cm};
+  \node[right, font=\small] at (2.75,1.35) {8 cm};
+  \begin{scope}[shift={(7.9,0)}]
+    \coordinate (X) at (0,0); \coordinate (Y) at (-3.15,0); \coordinate (Z) at (-2.197,2.618);
+    \draw[shp] (X) -- (Y) -- (Z) -- cycle;
+    \node[below right] at (X) {$X$}; \node[below left] at (Y) {$Y$};
+    \node[above] at (Z) {$Z$};
+  \end{scope}
+  \nts at (3.95,2.4) {not to scale};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\textwidth}
+\raggedright
+\noindent Triangle $PQR$ is congruent to triangle $XYZ$. \mk{6}
+
+\vspace{2pt}
+{\renewcommand{\arraystretch}{1.45}%
+\noindent\begin{tabular}{@{}l@{\ }l@{\quad}l@{\ }l@{}}
+  \textbf{(a)} & $XY = $ \blank[1.1cm] cm & \textbf{(b)} & $YZ = $ \blank[1.1cm] cm \\
+  \textbf{(c)} & angle $X = $ \blank[0.9cm] & \textbf{(d)} & angle $Z = $ \blank[0.9cm] \\
+\end{tabular}\\
+\noindent\begin{tabular}{@{}l@{\ }l@{}}
+  \textbf{(e)} & side $PR$ corresponds to side \blank[1.1cm] \\
+  \textbf{(f)} & angle $Q$ corresponds to angle \blank[1.0cm] \\
+\end{tabular}}
+\end{minipage}
+
+% ---------------------------------------------------------------------------
+% 8.4 3D SHAPES
+% ---------------------------------------------------------------------------
+\lesson{8.4}{3D Shapes}{l84}
+
+\begin{learned}{face \sep edge \sep vertex (vertices) \sep prism \sep pyramid \sep top view
+  \sep front view \sep side view}
+\begin{points}
+  \item \key{Faces:} the flat sides of a solid shape. \key{Edges:} the lines where two
+    faces meet. \key{Vertices:} the corners. One corner is a \key{vertex}.
+  \item \key{Prism:} two ends that are the same shape, joined by rectangles. It is the
+    same shape all the way through. \key{Pyramid:} a base, and triangles that meet at one
+    point.
+  \item Some shapes have a \textbf{curved} surface: a cylinder, a cone and a sphere.
+  \item \key{Top view, front view, side view:} what you see from above, from the front
+    and from the side.
+\end{points}
+\end{learned}
+
+% square-based pyramid 5 / 8 / 5; pentagonal prism 7 / 15 / 10; hexagonal
+% pyramid 7 / 12 / 7.
+\q{q:fev}{Faces, edges and vertices}{\focus}
+
+\noindent Count the faces, edges and vertices. Dashed lines are edges at the back. \mk{3}
+
+\vspace{4pt}
+\noindent
+\begin{minipage}[c]{0.31\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % square-based pyramid
+  \coordinate (a) at (0,0); \coordinate (b) at (1.5,0); \coordinate (c) at (2.05,0.5);
+  \coordinate (d) at (0.55,0.5); \coordinate (t) at (1.02,1.75);
+  \draw[hid] (a) -- (d) -- (c); \draw[hid] (d) -- (t);
+  \draw[sol] (a) -- (b) -- (c); \draw[sol] (a) -- (t) -- (b); \draw[sol] (c) -- (t);
+  \node[font=\footnotesize] at (1.02,-0.35) {(a)};
+  % pentagonal prism
+  \begin{scope}[shift={(3.5,0.45)}]
+    \foreach \i/\an in {1/90,2/162,3/234,4/306,5/18}{
+      \coordinate (b\i) at ({0.85*cos(\an)},{0.3*sin(\an)});
+      \coordinate (u\i) at ({0.85*cos(\an)},{0.3*sin(\an)+1.25});}
+    \draw[hid] (b5) -- (b1) -- (b2); \draw[hid] (b1) -- (u1);
+    \draw[sol] (b2) -- (b3) -- (b4) -- (b5);
+    \draw[sol] (u1) -- (u2) -- (u3) -- (u4) -- (u5) -- cycle;
+    \foreach \i in {2,3,4,5}{\draw[sol] (b\i) -- (u\i);}
+    \node[font=\footnotesize] at (0,-0.8) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}[c]{0.12\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % hexagonal pyramid
+  \foreach \i/\an in {1/0,2/60,3/120,4/180,5/240,6/300}{
+    \coordinate (h\i) at ({0.85*cos(\an)},{0.3*sin(\an)});}
+  \coordinate (t) at (0,1.6);
+  \draw[hid] (h1) -- (h2) -- (h3) -- (h4); \draw[hid] (h2) -- (t) -- (h3);
+  \draw[sol] (h4) -- (h5) -- (h6) -- (h1);
+  \foreach \i in {1,4,5,6}{\draw[sol] (h\i) -- (t);}
+  \node[font=\footnotesize] at (0,-0.65) {(c)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+{\renewcommand{\arraystretch}{1.3}%
+\noindent\begin{tabular}{|P{4.55cm}|C{0.9cm}|C{0.9cm}|C{1.25cm}|}
+  \hline
+  & {\footnotesize\bfseries faces} & {\footnotesize\bfseries edges} &
+  {\footnotesize\bfseries vertices} \\ \hline
+  \tall{\small(a) square-based pyramid} & & & \\ \hline
+  \tall{\small(b) pentagonal prism} & & & \\ \hline
+  \tall{\small(c) hexagonal pyramid} & & & \\ \hline
+\end{tabular}}
+\end{minipage}
+
+\q{q:whatami}{What am I?}{\practice}
+
+\noindent Name each 3D shape. \mk{3}
+
+\vspace{2pt}
+{\renewcommand{\arraystretch}{1.4}%
+\noindent\begin{tabularx}{\textwidth}{@{}l@{\ \ }L@{\ \ }r@{}}
+  \textbf{(a)} & I have 6 faces. They are all squares. & \blank[3.2cm] \\
+  \textbf{(b)} & Two flat faces are circles. One curved surface. 2 edges, no vertices. &
+    \blank[3.2cm] \\
+  \textbf{(c)} & One flat face is a circle. One curved surface. 1 edge, 1 vertex. &
+    \blank[3.2cm] \\
+\end{tabularx}}
+
+% (a) cone; triangular prism. (b) the square-based pyramid: a square with its
+% two diagonals; a triangle; a triangle.
+\q{q:views}{Top, front and side}{\challenge}
+
+\noindent
+\begin{minipage}[c]{0.50\textwidth}
+\noindent\textbf{(a)} Name the 3D shape that has these views. \mk{2}
+
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|c|c|c|c|}
+  \hline
+  {\footnotesize top} & {\footnotesize front} & {\footnotesize side} &
+  {\footnotesize name} \\ \hline
+  \begin{tikzpicture}[baseline=-0.5ex]\draw[shp] (0,0) circle (0.42);
+    \fill (0,0) circle (1.2pt);\end{tikzpicture} &
+  \begin{tikzpicture}[baseline=-0.5ex]\draw[shp] (-0.42,-0.4) -- (0.42,-0.4) -- (0,0.45)
+    -- cycle;\end{tikzpicture} &
+  \begin{tikzpicture}[baseline=-0.5ex]\draw[shp] (-0.42,-0.4) -- (0.42,-0.4) -- (0,0.45)
+    -- cycle;\end{tikzpicture} & \rule[-0.5cm]{0pt}{1.15cm}\blank[2.2cm] \\ \hline
+  \begin{tikzpicture}[baseline=-0.5ex]\draw[shp] (-0.5,-0.32) rectangle (0.5,0.32);
+    \draw[black!75, line width=0.9pt] (-0.5,0) -- (0.5,0);\end{tikzpicture} &
+  \begin{tikzpicture}[baseline=-0.5ex]\draw[shp] (-0.36,-0.35) -- (0.36,-0.35) --
+    (0,0.35) -- cycle;\end{tikzpicture} &
+  \begin{tikzpicture}[baseline=-0.5ex]\draw[shp] (-0.5,-0.35) rectangle
+    (0.5,0.35);\end{tikzpicture} & \rule[-0.5cm]{0pt}{1.15cm}\blank[2.2cm] \\ \hline
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\textwidth}
+\noindent\textbf{(b)} Draw the top view, the front view and the side view of a
+\textbf{square-based pyramid}. \mk{3}
+
+\vspace{4pt}
+\noindent
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \foreach \x/\l in {0/top view, 2.65/front view, 5.3/side view}{
+    \draw[rulegray, line width=0.6pt, rounded corners=3pt] (\x,0) rectangle ++(2.45,3.6);
+    \node[font=\footnotesize, color=black!60] at (\x+1.225,-0.25) {\l};}
+\end{tikzpicture}
+\end{minipage}
+
+\par\measure{END}
+% \pagebreak, not \end{document}'s \clearpage: the last page's spare space is
+% then shared out like every other page's, not left at the foot.
+\pagebreak
+
+\end{document}

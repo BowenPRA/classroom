@@ -46,6 +46,8 @@ import hw12x from '../homework/hw12x/hw12x.pdf?url'
 import hw13 from '../homework/hw13/hw13.pdf?url'
 import hw13x from '../homework/hw13x/hw13x.pdf?url'
 import hw14 from '../homework/hw14/hw14.pdf?url'
+import q2sci from '../homework/q2sci/q2sci.pdf?url'
+import q2math from '../homework/q2math/q2math.pdf?url'
 
 export const HOMEWORK = [
   {
@@ -396,5 +398,23 @@ export const HOMEWORK = [
     title: 'Test It, Then Add It',
     subtitle: 'Science 5.1–5.2 metals and non-metals · Maths 7.2 adding mixed numbers',
     pdf: hw14,
+  },
+  // The study guides before the Quarter 2 Assessments: notes per unit, then
+  // practice with marks in brackets. Both assessments live outside this repo
+  // (Desktop\Y7Tests) and share no question with these guides. Student copies
+  // only; the Science teacher copy is not imported.
+  {
+    id: 'q2sci',
+    label: 'Q2 S',
+    title: 'Q2 Study Guide: Science Units 3, 4 and 5',
+    subtitle: 'Science 3.1–5.5 · notes, then practice · 14 pages',
+    pdf: q2sci,
+  },
+  {
+    id: 'q2math',
+    label: 'Q2',
+    title: 'Q2 Study Guide: Maths Units 4 to 8',
+    subtitle: 'Maths 4.1–8.4 · notes, then practice · 16 pages',
+    pdf: q2math,
   },
 ]
